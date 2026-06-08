@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🌍 EcoLearn — Pemanasan Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f9a8d4;--pink-light:#fce7f3;--pink-dark:#ec4899;
+  --lav:#c4b5fd;--lav-light:#ede9fe;--lav-dark:#7c3aed;
+  --mint:#6ee7b7;--mint-light:#d1fae5;
+  --peach:#fdba74;--peach-light:#fff7ed;
+  --sky:#7dd3fc;--sky-light:#e0f2fe;
+  --gold:#fbbf24;--gold-light:#fef3c7;
+  --red:#f87171;--red-light:#fee2e2;
+  --surface:#fdf4ff;--card:#fff;--text:#1e1b4b;--muted:#6b7280;
+  --border:#e9d5ff;
+  --sh:0 4px 24px rgba(196,181,253,.25);--sh2:0 8px 40px rgba(196,181,253,.4);
+  --r:20px;--rs:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--surface);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SPLASH ── */
+#splash{background:linear-gradient(135deg,#fce7f3,#ede9fe 50%,#e0f2fe);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:32px 24px;}
+.splash-orb{font-size:90px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(124,58,237,.3));}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.splash-title{font-size:2.4rem;font-weight:900;color:var(--lav-dark);margin:18px 0 6px;letter-spacing:-1px;}
+.splash-sub{color:var(--muted);font-size:.95rem;margin-bottom:28px;line-height:1.6;}
+.btn-grad{background:linear-gradient(135deg,var(--pink-dark),var(--lav-dark));color:#fff;border:none;padding:15px 38px;border-radius:50px;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 20px rgba(124,58,237,.35);transition:all .2s;letter-spacing:.4px;}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.45);}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:50px;font-size:.72rem;font-weight:800;}
+.cp{background:var(--pink-light);color:var(--pink-dark);}
+.cl{background:var(--lav-light);color:var(--lav-dark);}
+.cm{background:var(--mint-light);color:#065f46;}
+.cg{background:var(--gold-light);color:#92400e;}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;position:sticky;top:0;background:rgba(253,244,255,.93);backdrop-filter:blur(14px);z-index:50;border-bottom:1px solid rgba(233,213,255,.4);}
+.topbar-title{font-size:1.05rem;font-weight:900;}
+.streak-pill{background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;padding:5px 12px;border-radius:50px;font-size:.78rem;font-weight:800;display:flex;align-items:center;gap:4px;}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);display:flex;z-index:100;padding:6px 0 env(safe-area-inset-bottom,0px);}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;cursor:pointer;transition:all .2s;border-radius:12px;margin:0 3px;}
+.ni .ico{font-size:1.35rem;transition:transform .2s;}
+.ni .lbl{font-size:.62rem;font-weight:700;color:var(--muted);transition:color .2s;}
+.ni.active .ico{transform:scale(1.2);}
+.ni.active .lbl{color:var(--lav-dark);}
+
+/* ── SCROLL AREA ── */
+.carea{padding:12px 16px 100px;max-width:480px;margin:0 auto;}
+
+/* ── XP CARD ── */
+.xp-card{background:linear-gradient(135deg,#ec4899,#7c3aed);border-radius:var(--r);padding:20px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;}
+.xp-card::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:50%;}
+.xp-lv{font-size:.78rem;font-weight:700;opacity:.85;}
+.xp-name{font-size:1.3rem;font-weight:900;margin:2px 0 12px;}
+.xp-bar-bg{background:rgba(255,255,255,.25);border-radius:50px;height:10px;margin-bottom:5px;}
+.xp-bar-fill{background:#fff;border-radius:50px;height:10px;transition:width .9s cubic-bezier(.4,0,.2,1);}
+.xp-nums{font-size:.78rem;opacity:.85;display:flex;justify-content:space-between;}
+
+/* ── STATS ── */
+.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px;}
+.scard{background:var(--card);border-radius:var(--rs);padding:13px 8px;text-align:center;box-shadow:var(--sh);border:1px solid var(--border);}
+.scard .si{font-size:1.3rem;margin-bottom:3px;}
+.scard .sv{font-size:1.15rem;font-weight:900;}
+.scard .sl{font-size:.62rem;color:var(--muted);font-weight:700;}
+
+/* ── SECTION TITLE ── */
+.stitle{font-size:.95rem;font-weight:800;margin:18px 0 10px;display:flex;align-items:center;gap:6px;}
+
+/* ── MATERI GRID ── */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.mcard{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);border:1px solid var(--border);cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.mcard:hover{transform:translateY(-3px);box-shadow:var(--sh2);}
+.mcard:active{transform:scale(.96);}
+.mcard .me{font-size:2rem;margin-bottom:6px;}
+.mcard .mt{font-size:.82rem;font-weight:800;line-height:1.3;}
+.mcard .ms{font-size:.68rem;color:var(--muted);margin-top:3px;}
+.mcard .mpb{margin-top:9px;height:4px;background:#f0e6ff;border-radius:50px;}
+.mcard .mpf{height:4px;border-radius:50px;transition:width .6s;}
+.mcard .mbadge{position:absolute;top:9px;right:9px;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:50px;}
+.mcard.done .mbadge{background:var(--mint-light);color:#065f46;}
+.mcard.new .mbadge{background:var(--pink-light);color:var(--pink-dark);}
+
+/* ── QUIZ BANNER ── */
+.qbanner{background:linear-gradient(135deg,#fce7f3,#ede9fe);border-radius:var(--r);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:12px;border:1px solid var(--border);cursor:pointer;transition:all .2s;}
+.qbanner:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.qbanner .qbl{flex:1;}
+.qbanner .qbt{font-size:.95rem;font-weight:800;}
+.qbanner .qbs{font-size:.76rem;color:var(--muted);}
+.qbtn{background:linear-gradient(135deg,var(--pink-dark),var(--lav-dark));color:#fff;border:none;padding:9px 16px;border-radius:50px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+
+/* ── EXAM BANNER ── */
+.exam-banner{background:linear-gradient(135deg,#1e1b4b,#4c1d95);border-radius:var(--r);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:18px;cursor:pointer;transition:all .2s;}
+.exam-banner:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(76,29,149,.4);}
+.exam-banner .ebl{flex:1;}
+.exam-banner .ebt{font-size:.95rem;font-weight:800;color:#fff;}
+.exam-banner .ebs{font-size:.76rem;color:rgba(255,255,255,.7);}
+.exam-banner .ebtn{background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;border:none;padding:9px 16px;border-radius:50px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;}
+
+/* ── BADGE ROW ── */
+.brow{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;}
+.brow::-webkit-scrollbar{display:none;}
+.bitem{min-width:68px;background:var(--card);border-radius:var(--rs);padding:10px 6px;text-align:center;box-shadow:var(--sh);border:1px solid var(--border);flex-shrink:0;}
+.bitem .bii{font-size:1.5rem;}
+.bitem .bin{font-size:.58rem;font-weight:800;color:var(--muted);margin-top:3px;}
+.bitem.locked{opacity:.35;filter:grayscale(1);}
+
+/* ── TIMER ── */
+.tcard{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:18px;text-align:center;}
+.tdisplay{font-size:2.8rem;font-weight:900;color:var(--lav-dark);font-family:'Poppins',sans-serif;letter-spacing:2px;}
+.tbtns{display:flex;gap:8px;justify-content:center;margin-top:10px;}
+.tbtn{padding:9px 18px;border-radius:50px;border:2px solid var(--lav);background:var(--lav-light);color:var(--lav-dark);font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;font-size:.88rem;}
+.tbtn.on{background:var(--lav-dark);color:#fff;border-color:var(--lav-dark);}
+
+/* ── BACK BTN ── */
+.back-btn{background:var(--lav-light);color:var(--lav-dark);border:none;padding:9px 16px;border-radius:50px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.88rem;display:inline-flex;align-items:center;gap:5px;margin-bottom:14px;transition:all .2s;}
+.back-btn:hover{background:var(--lav);color:#fff;}
+
+/* ── MATERI DETAIL ── */
+.mhero{width:100%;height:170px;border-radius:var(--r);margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.mtitle{font-size:1.4rem;font-weight:900;margin-bottom:3px;}
+.mdesc{color:var(--muted);font-size:.87rem;margin-bottom:18px;}
+.cblock{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--border);}
+.cbtitle{font-size:.95rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+.cbbody{font-size:.88rem;line-height:1.75;color:#374151;}
+.cbbody p{margin-bottom:7px;}
+.cbbody strong{color:var(--lav-dark);}
+.cbbody ul{padding-left:18px;margin:7px 0;}
+.cbbody li{margin-bottom:4px;}
+.abox{background:linear-gradient(135deg,var(--peach-light),var(--pink-light));border-radius:var(--rs);padding:12px;margin:8px 0;border-left:4px solid var(--peach);}
+.abox .at{font-size:.7rem;font-weight:800;color:#92400e;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;}
+.abox .ab{font-size:.86rem;color:#78350f;line-height:1.65;}
+.ebox{background:var(--mint-light);border-radius:var(--rs);padding:12px;margin:8px 0;border-left:4px solid var(--mint);}
+.ebox .et{font-size:.7rem;font-weight:800;color:#065f46;margin-bottom:3px;text-transform:uppercase;}
+.kbox{background:linear-gradient(135deg,var(--lav-light),var(--sky-light));border-radius:var(--rs);padding:12px;margin:8px 0;}
+.kbox .kt{font-size:.7rem;font-weight:800;color:var(--lav-dark);margin-bottom:7px;text-transform:uppercase;}
+.kpt{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:.86rem;}
+.kpt .kd{width:7px;height:7px;border-radius:50%;background:var(--lav-dark);margin-top:5px;flex-shrink:0;}
+.sbox{background:linear-gradient(135deg,var(--pink-dark),var(--lav-dark));color:#fff;border-radius:var(--r);padding:14px;margin-top:18px;}
+.sbox h4{font-size:.95rem;font-weight:800;margin-bottom:7px;}
+.sbox ul{padding-left:16px;font-size:.86rem;line-height:1.85;}
+.cimg{width:100%;height:155px;object-fit:cover;border-radius:var(--rs);margin:8px 0;}
+.capt{font-size:.72rem;color:var(--muted);text-align:center;margin-top:-4px;margin-bottom:8px;}
+
+/* ── QUIZ ── */
+.qhdr{background:linear-gradient(135deg,#fce7f3,#ede9fe);border-radius:var(--r);padding:14px;margin-bottom:14px;}
+.qprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.qpnum{font-weight:800;font-size:.88rem;}
+.qtimer{background:var(--pink-dark);color:#fff;padding:4px 12px;border-radius:50px;font-weight:800;font-size:.82rem;}
+.qpbar{height:8px;background:rgba(196,181,253,.3);border-radius:50px;}
+.qpfill{height:8px;background:linear-gradient(90deg,var(--pink-dark),var(--lav-dark));border-radius:50px;transition:width .4s;}
+.qcard{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--border);}
+.qnum{font-size:.72rem;font-weight:800;color:var(--lav-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.qtext{font-size:.95rem;font-weight:700;line-height:1.6;margin-bottom:14px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{background:#faf5ff;border:2px solid var(--border);border-radius:var(--rs);padding:11px 13px;cursor:pointer;transition:all .2s;font-size:.88rem;font-weight:600;text-align:left;font-family:'Nunito',sans-serif;display:flex;align-items:center;gap:9px;}
+.opt:hover{border-color:var(--lav);background:var(--lav-light);}
+.opt.sel{border-color:var(--lav-dark);background:var(--lav-light);}
+.opt .ol{width:26px;height:26px;border-radius:50%;background:var(--lav-light);color:var(--lav-dark);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.76rem;flex-shrink:0;}
+.opt.sel .ol{background:var(--lav-dark);color:#fff;}
+.opt.ok{border-color:#10b981!important;background:#d1fae5!important;}
+.opt.ok .ol{background:#10b981!important;color:#fff!important;}
+.opt.no{border-color:#ef4444!important;background:#fee2e2!important;}
+.opt.no .ol{background:#ef4444!important;color:#fff!important;}
+.opt.locked{pointer-events:none;}
+.qfinbtn{background:linear-gradient(135deg,var(--pink-dark),var(--lav-dark));color:#fff;border:none;padding:14px;border-radius:50px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;width:100%;margin-top:6px;transition:all .2s;}
+.qfinbtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.35);}
+
+/* ── DISCUSS BLOCKS ── */
+.dblock{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:9px;box-shadow:var(--sh);border:1px solid var(--border);}
+.dblock .dq{font-size:.86rem;font-weight:700;margin-bottom:7px;}
+.cans{background:var(--mint-light);border-radius:var(--rs);padding:9px 11px;font-size:.83rem;font-weight:700;color:#065f46;margin-bottom:7px;display:flex;gap:5px;}
+.wans{background:#fef2f2;border-radius:var(--rs);padding:9px 11px;font-size:.83rem;color:#991b1b;margin-bottom:5px;display:flex;gap:5px;}
+.dreason{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:5px;padding:7px;background:#f9fafb;border-radius:8px;}
+
+/* ── RESULT ── */
+.rcard{background:linear-gradient(135deg,var(--pink-dark),var(--lav-dark));color:#fff;border-radius:var(--r);padding:26px;text-align:center;margin-bottom:18px;}
+.rscore{font-size:4rem;font-weight:900;line-height:1;}
+.rmsg{font-size:1.05rem;font-weight:800;margin-top:6px;}
+.rstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;}
+.rst{background:rgba(255,255,255,.2);border-radius:10px;padding:9px;}
+.rsv{font-size:1.3rem;font-weight:900;}
+.rsl{font-size:.68rem;opacity:.85;}
+
+/* ── EXAM SIMULATION ── */
+#exam-screen{background:linear-gradient(180deg,#0f0c2e 0%,#1e1b4b 100%);min-height:100vh;}
+#exam-screen .carea{padding-top:10px;}
+.exam-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;background:rgba(0,0,0,.3);backdrop-filter:blur(12px);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.1);}
+.exam-topbar-title{font-size:1rem;font-weight:800;color:#fff;}
+.exam-countdown{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:6px 14px;border-radius:50px;font-weight:900;font-size:1.1rem;font-family:'Poppins',sans-serif;letter-spacing:1px;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.exam-countdown.warn{background:linear-gradient(135deg,#fbbf24,#f97316);animation:pulse-warn 0.6s infinite;}
+@keyframes pulse-warn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.exam-prog-bar{height:5px;background:rgba(255,255,255,.15);border-radius:0;}
+.exam-prog-fill{height:5px;background:linear-gradient(90deg,#a78bfa,#ec4899);transition:width .3s;}
+.exam-qcard{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border-radius:var(--r);padding:18px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);}
+.exam-qnum{font-size:.72rem;font-weight:800;color:rgba(196,181,253,.8);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.exam-qtext{font-size:.95rem;font-weight:700;line-height:1.6;margin-bottom:13px;color:#fff;}
+.exam-opt{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:var(--rs);padding:11px 13px;cursor:pointer;transition:all .2s;font-size:.88rem;font-weight:600;text-align:left;font-family:'Nunito',sans-serif;display:flex;align-items:center;gap:9px;color:#e5e7eb;width:100%;margin-bottom:6px;}
+.exam-opt:hover{border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.1);}
+.exam-opt.sel{border-color:#a78bfa;background:rgba(167,139,250,.2);color:#fff;}
+.exam-opt.ok{border-color:#34d399!important;background:rgba(52,211,153,.15)!important;color:#34d399!important;}
+.exam-opt.no{border-color:#f87171!important;background:rgba(248,113,113,.12)!important;color:#f87171!important;}
+.exam-opt .eol{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);color:#c4b5fd;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.76rem;flex-shrink:0;}
+.exam-opt.sel .eol{background:#a78bfa;color:#fff;}
+.exam-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+.enav-dot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:.75rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Nunito',sans-serif;}
+.enav-dot.answered{background:rgba(167,139,250,.3);border-color:#a78bfa;color:#c4b5fd;}
+.enav-dot.current{background:#a78bfa;border-color:#a78bfa;color:#fff;transform:scale(1.1);}
+.exam-fin-btn{background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;border:none;padding:15px;border-radius:50px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;width:100%;margin-top:8px;box-shadow:0 4px 20px rgba(249,115,22,.4);transition:all .2s;}
+.exam-fin-btn:hover{transform:translateY(-2px);}
+.exam-result-card{background:linear-gradient(135deg,#1e1b4b,#4c1d95);border:1px solid rgba(167,139,250,.3);color:#fff;border-radius:var(--r);padding:26px;text-align:center;margin-bottom:18px;}
+.exam-grade{font-size:5rem;font-weight:900;line-height:1;}
+.exam-grade-label{font-size:1rem;font-weight:800;color:#c4b5fd;}
+.exam-grade-msg{font-size:1rem;font-weight:700;margin-top:8px;}
+.exam-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;}
+.exam-st{background:rgba(255,255,255,.1);border-radius:10px;padding:8px;}
+.exam-sv{font-size:1.2rem;font-weight:900;}
+.exam-sl{font-size:.62rem;opacity:.8;}
+
+/* ── GAME MAP ── */
+#game-screen{background:linear-gradient(180deg,#0a0a1a 0%,#0f1535 40%,#1a0a2e 100%);min-height:100vh;}
+.game-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;background:rgba(0,0,0,.4);backdrop-filter:blur(12px);position:sticky;top:0;z-index:50;}
+.game-topbar-title{font-size:1.05rem;font-weight:900;color:#fff;}
+.game-xp-pill{background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;padding:5px 12px;border-radius:50px;font-size:.78rem;font-weight:800;}
+.gmap-area{padding:16px 16px 120px;max-width:480px;margin:0 auto;}
+/* Starfield */
+.stars{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+/* Map path */
+.gmap-title{text-align:center;color:#c4b5fd;font-size:1.1rem;font-weight:900;margin-bottom:20px;position:relative;z-index:1;}
+.gmap-path{position:relative;z-index:1;}
+.gnode-row{display:flex;justify-content:center;margin-bottom:6px;}
+.gconnector{display:flex;justify-content:center;margin-bottom:0;}
+.gpath-line{width:3px;height:40px;background:linear-gradient(180deg,rgba(167,139,250,.6),rgba(167,139,250,.2));margin:0 auto;position:relative;}
+.gpath-line::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#a78bfa,transparent);animation:pathglow 2s infinite;}
+@keyframes pathglow{0%,100%{opacity:.4}50%{opacity:1}}
+.gnode{width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;border:3px solid;position:relative;text-decoration:none;}
+.gnode .gn-icon{font-size:1.8rem;line-height:1;}
+.gnode .gn-label{font-size:.58rem;font-weight:800;text-align:center;margin-top:2px;line-height:1.2;}
+.gnode.locked{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15);cursor:not-allowed;filter:grayscale(.8);}
+.gnode.locked .gn-icon{opacity:.4;}
+.gnode.locked .gn-label{color:rgba(255,255,255,.3);}
+.gnode.unlocked{animation:nodeGlow 2s ease-in-out infinite;}
+.gnode.done{animation:none!important;}
+.gnode .gn-crown{position:absolute;top:-12px;font-size:1rem;}
+.gnode .gn-lock{position:absolute;top:-8px;right:-2px;font-size:.9rem;background:rgba(0,0,0,.5);border-radius:50%;padding:2px;}
+.gnode .gn-stars{position:absolute;bottom:-18px;display:flex;gap:2px;}
+.gnode .gn-stars span{font-size:.7rem;}
+@keyframes nodeGlow{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0),0 4px 16px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 8px rgba(167,139,250,.15),0 4px 16px rgba(0,0,0,.4)}}
+/* Level colors */
+.gnode.lv-1{background:linear-gradient(135deg,#1e3a5f,#1e4d8c);border-color:#60a5fa;}.gnode.lv-1 .gn-label{color:#93c5fd;}
+.gnode.lv-2{background:linear-gradient(135deg,#1f2937,#374151);border-color:#9ca3af;}.gnode.lv-2 .gn-label{color:#d1d5db;}
+.gnode.lv-3{background:linear-gradient(135deg,#1e3a1e,#2d5a27);border-color:#4ade80;}.gnode.lv-3 .gn-label{color:#86efac;}
+.gnode.lv-4{background:linear-gradient(135deg,#4a1d1d,#7f1d1d);border-color:#f87171;}.gnode.lv-4 .gn-label{color:#fca5a5;}
+.gnode.lv-5{background:linear-gradient(135deg,#451a03,#78350f);border-color:#fbbf24;}.gnode.lv-5 .gn-label{color:#fde68a;}
+.gnode.lv-6{background:linear-gradient(135deg,#1a103c,#2d1b69);border-color:#a78bfa;}.gnode.lv-6 .gn-label{color:#c4b5fd;}
+.gnode.lv-7{background:linear-gradient(135deg,#0c1a2e,#1e3a5f);border-color:#38bdf8;}.gnode.lv-7 .gn-label{color:#7dd3fc;}
+.gnode.boss{width:90px;height:90px;background:linear-gradient(135deg,#4c0519,#7f1d1d)!important;border-color:#ef4444!important;border-width:4px!important;}
+.gnode.boss .gn-label{color:#fca5a5!important;}
+.gnode.done{opacity:.7;}
+.gnode.done::after{content:'✓';position:absolute;top:-10px;right:-6px;background:#10b981;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;}
+/* XP Progress on game screen */
+.game-xp-card{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border-radius:var(--r);padding:16px;margin-bottom:20px;border:1px solid rgba(167,139,250,.2);position:relative;z-index:1;}
+.game-xp-lv{font-size:.78rem;font-weight:700;color:#c4b5fd;margin-bottom:2px;}
+.game-xp-name{font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:10px;}
+.game-xp-bar-bg{background:rgba(255,255,255,.15);border-radius:50px;height:10px;margin-bottom:4px;}
+.game-xp-bar-fill{height:10px;border-radius:50px;background:linear-gradient(90deg,#a78bfa,#ec4899);transition:width .9s cubic-bezier(.4,0,.2,1);}
+.game-xp-nums{font-size:.78rem;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;}
+/* Level Up Overlay */
+.lvup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.lvup-overlay.show{opacity:1;pointer-events:all;}
+.lvup-card{background:linear-gradient(135deg,#1e1b4b,#4c1d95);border:2px solid #a78bfa;border-radius:28px;padding:36px 28px;text-align:center;animation:lvupPop .5s cubic-bezier(.4,0,.2,1);}
+@keyframes lvupPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.lvup-emoji{font-size:5rem;animation:spin .6s ease;}
+@keyframes spin{from{transform:rotate(-20deg) scale(.8)}to{transform:rotate(0) scale(1)}}
+.lvup-title{font-size:1.8rem;font-weight:900;color:#fff;margin:10px 0 4px;}
+.lvup-sub{color:#c4b5fd;font-size:.95rem;}
+.lvup-badge{font-size:2rem;margin:12px 0;}
+/* Game challenge modal */
+.challenge-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.challenge-modal.show{opacity:1;pointer-events:all;}
+.challenge-inner{background:linear-gradient(180deg,#1e1b4b,#0f0c2e);border-radius:28px 28px 0 0;padding:24px 20px 40px;width:100%;max-width:480px;animation:slideUp .4s cubic-bezier(.4,0,.2,1);max-height:80vh;overflow-y:auto;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.cm-title{font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.cm-sub{font-size:.85rem;color:#c4b5fd;margin-bottom:18px;}
+.cm-rewards{display:flex;gap:10px;margin-bottom:18px;}
+.cm-reward{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;text-align:center;flex:1;border:1px solid rgba(255,255,255,.1);}
+.cm-reward .crv{font-size:1.2rem;font-weight:900;color:#fbbf24;}
+.cm-reward .crl{font-size:.68rem;color:rgba(255,255,255,.6);}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--lav-dark);color:#fff;padding:11px 22px;border-radius:50px;font-weight:800;font-size:.88rem;z-index:998;transition:transform .4s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:320px;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ── PROGRESS SCREEN ── */
+.prog-hero{background:linear-gradient(135deg,#fce7f3,#ede9fe);border-radius:var(--r);padding:18px;margin-bottom:18px;text-align:center;}
+.pitem{background:var(--card);border-radius:var(--rs);padding:13px 15px;margin-bottom:9px;box-shadow:var(--sh);border:1px solid var(--border);display:flex;align-items:center;gap:11px;}
+.pico{font-size:1.5rem;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--lav-light);border-radius:11px;flex-shrink:0;}
+.pinfo{flex:1;}
+.pname{font-weight:800;font-size:.88rem;}
+.pbar-bg{height:5px;background:#f0e6ff;border-radius:50px;margin-top:5px;}
+.pbar-fill{height:5px;border-radius:50px;transition:width .8s;}
+.ppct{font-size:.72rem;color:var(--muted);font-weight:700;}
+/* Study list */
+.slist{display:flex;flex-direction:column;gap:9px;}
+.si2{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);border:1px solid var(--border);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;}
+.si2:hover{transform:translateX(4px);box-shadow:var(--sh2);}
+.si2-ico{font-size:1.7rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:13px;flex-shrink:0;}
+.si2-info{flex:1;}
+.si2-title{font-weight:800;font-size:.92rem;}
+.si2-sub{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.si2-arr{color:var(--lav);font-size:1.1rem;font-weight:900;}
+
+/* ── ANIM HELPERS ── */
+@keyframes pop{0%{transform:scale(.88);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.pop-in{animation:pop .35s ease forwards;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(min-width:480px){.carea,.gmap-area{padding-left:20px;padding-right:20px;}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- LEVEL UP OVERLAY -->
+<div class="lvup-overlay" id="lvup-overlay" onclick="closeLvUp()">
+  <div class="lvup-card">
+    <div class="lvup-emoji" id="lvup-emoji">⭐</div>
+    <div class="lvup-title" id="lvup-title">LEVEL NAIK!</div>
+    <div class="lvup-sub" id="lvup-sub">Kamu sekarang Level 2</div>
+    <div class="lvup-badge" id="lvup-badge">🌿</div>
+    <button class="btn-grad" onclick="closeLvUp()" style="margin-top:12px;">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- CHALLENGE MODAL -->
+<div class="challenge-modal" id="chal-modal">
+  <div class="challenge-inner">
+    <div id="chal-inner-content"></div>
+  </div>
+</div>
+
+<!-- ══════════════ SPLASH ══════════════ -->
+<div class="screen active" id="splash">
+  <div style="max-width:400px;margin:0 auto;padding:48px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;">
+    <div class="splash-orb">🌍</div>
+    <div class="splash-title">EcoLearn</div>
+    <div class="splash-sub">Platform belajar <strong>Pemanasan Global</strong><br>interaktif, seru, dan bikin level naik!</div>
+    <div class="chip-row">
+      <span class="chip cp">🌡️ Sains Iklim</span>
+      <span class="chip cl">📖 SMP–SMA</span>
+      <span class="chip cm">🏆 Game Level</span>
+      <span class="chip cg">📝 Simulasi Ujian</span>
+    </div>
+    <button class="btn-grad" onclick="startApp()">Mulai Belajar →</button>
+    <div style="margin-top:14px;font-size:.78rem;color:var(--muted);">✨ Progress tersimpan otomatis</div>
+  </div>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="screen" id="home">
+  <div class="topbar">
+    <div class="topbar-title">🌍 EcoLearn</div>
+    <div class="streak-pill" id="streak-display">🔥 0 hari</div>
+  </div>
+  <div class="carea">
+    <div style="font-size:1.4rem;font-weight:900;" id="greeting">Halo, Pelajar! 👋</div>
+    <div style="color:var(--muted);font-size:.88rem;margin-bottom:16px;">Hari ini kita jaga Bumi bersama.</div>
+
+    <div class="xp-card">
+      <div class="xp-lv" id="xp-lv-lbl">Level 1 · Pemula Hijau</div>
+      <div class="xp-name" id="xp-title-h">🌱 Pemula Hijau</div>
+      <div class="xp-bar-bg"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+      <div class="xp-nums"><span id="xp-cur">0 XP</span><span id="xp-nxt">100 XP</span></div>
+    </div>
+
+    <div class="stats3">
+      <div class="scard"><div class="si">📖</div><div class="sv" id="s-mat">0</div><div class="sl">Materi</div></div>
+      <div class="scard"><div class="si">✅</div><div class="sv" id="s-quiz">0</div><div class="sl">Quiz</div></div>
+      <div class="scard"><div class="si">⏱️</div><div class="sv" id="s-time">0m</div><div class="sl">Belajar</div></div>
+    </div>
+
+    <div class="stitle">⏱️ Timer Belajar</div>
+    <div class="tcard">
+      <div class="tdisplay" id="study-timer">00:00</div>
+      <div style="font-size:.78rem;color:var(--muted);margin:3px 0 0;">Sesi belajarmu hari ini</div>
+      <div class="tbtns">
+        <button class="tbtn" id="timer-start-btn" onclick="toggleTimer()">▶ Mulai</button>
+        <button class="tbtn" onclick="resetTimer()">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="stitle">📚 Materi</div>
+    <div class="mgrid" id="mgrid"></div>
+
+    <div class="stitle">🎮 Mode Latihan</div>
+    <div class="qbanner" onclick="startQuiz()">
+      <div class="qbl"><div class="qbt">🧠 Quiz Latihan</div><div class="qbs">20 soal pilihan ganda · Tanpa batas waktu</div></div>
+      <button class="qbtn">Mulai →</button>
+    </div>
+    <div class="exam-banner" onclick="startExam()">
+      <div class="ebl"><div class="ebt">📝 Simulasi Ujian</div><div class="ebs">20 soal · ⏰ 30 menit · Format ujian asli</div></div>
+      <button class="ebtn">Ujian →</button>
+    </div>
+
+    <div class="stitle">🏅 Lencana</div>
+    <div class="brow" id="brow"></div>
+  </div>
+</div>
+
+<!-- ══════════════ STUDY ══════════════ -->
+<div class="screen" id="study">
+  <div class="topbar">
+    <div class="topbar-title">📚 Materi Lengkap</div>
+    <div class="streak-pill" id="streak2">🔥 0 hari</div>
+  </div>
+  <div class="carea">
+    <div style="background:linear-gradient(135deg,#fce7f3,#ede9fe);border-radius:var(--r);padding:15px;margin-bottom:18px;">
+      <div style="font-weight:900;font-size:1.05rem;margin-bottom:3px;">Pemanasan Global 🌡️</div>
+      <div style="font-size:.82rem;color:var(--muted);">4 bab · Bahasa Indonesia · SMP–SMA</div>
+    </div>
+    <div class="slist" id="slist"></div>
+  </div>
+</div>
+
+<!-- ══════════════ MATERI DETAIL ══════════════ -->
+<div class="screen" id="materi-detail">
+  <div class="carea"><button class="back-btn" onclick="goBack()">← Kembali</button><div id="mat-content"></div></div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div class="screen" id="quiz-screen">
+  <div class="carea"><button class="back-btn" onclick="goBack()">← Kembali</button><div id="quiz-content"></div></div>
+</div>
+
+<!-- ══════════════ EXAM SIMULATION ══════════════ -->
+<div class="screen" id="exam-screen">
+  <div class="exam-topbar">
+    <button class="back-btn" style="margin:0;padding:7px 12px;background:rgba(255,255,255,.1);color:#fff;border-color:transparent;" onclick="exitExam()">← Keluar</button>
+    <div class="exam-topbar-title">📝 Simulasi Ujian</div>
+    <div class="exam-countdown" id="exam-countdown">30:00</div>
+  </div>
+  <div class="exam-prog-bar"><div class="exam-prog-fill" id="exam-prog-fill" style="width:0%"></div></div>
+  <div class="carea" id="exam-carea"><div id="exam-content"></div></div>
+</div>
+
+<!-- ══════════════ GAME MAP ══════════════ -->
+<div class="screen" id="game-screen">
+  <div class="stars" id="stars-bg"></div>
+  <div class="game-topbar">
+    <div class="game-topbar-title">🎮 Peta Level</div>
+    <div class="game-xp-pill" id="game-xp-pill">⭐ 0 XP</div>
+  </div>
+  <div class="gmap-area">
+    <div class="game-xp-card">
+      <div class="game-xp-lv" id="g-lv-lbl">Level 1</div>
+      <div class="game-xp-name" id="g-lv-name">🌱 Pemula Hijau</div>
+      <div class="game-xp-bar-bg"><div class="game-xp-bar-fill" id="g-xp-bar" style="width:5%"></div></div>
+      <div class="game-xp-nums"><span id="g-xp-cur">0 XP</span><span id="g-xp-nxt">100 XP</span></div>
+    </div>
+    <div class="gmap-title">⚔️ Jalur Pahlawan Bumi ⚔️</div>
+    <div class="gmap-path" id="gmap-path"></div>
+  </div>
+</div>
+
+<!-- ══════════════ PROGRESS ══════════════ -->
+<div class="screen" id="progress-screen">
+  <div class="topbar"><div class="topbar-title">📊 Progressku</div></div>
+  <div class="carea">
+    <div class="prog-hero">
+      <div style="font-size:2.8rem;" id="ph-emoji">🌱</div>
+      <h2 style="font-size:1.2rem;font-weight:900;margin:6px 0 2px;" id="ph-lv">Level 1 · Pemula Hijau</h2>
+      <div style="font-size:.85rem;color:var(--muted);" id="ph-xp">0 / 100 XP</div>
+    </div>
+    <div class="stitle">🔥 Statistik</div>
+    <div class="stats3" style="margin-bottom:18px;">
+      <div class="scard"><div class="si">🔥</div><div class="sv" id="p-streak">0</div><div class="sl">Streak</div></div>
+      <div class="scard"><div class="si">⭐</div><div class="sv" id="p-xp">0</div><div class="sl">Total XP</div></div>
+      <div class="scard"><div class="si">📝</div><div class="sv" id="p-quiz">0</div><div class="sl">Quiz Selesai</div></div>
+    </div>
+    <div class="stitle">📚 Progress Materi</div>
+    <div id="p-mat-list"></div>
+    <div class="stitle">🏅 Koleksi Lencana</div>
+    <div id="p-badges" style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px;"></div>
+    <div class="stitle">📊 Riwayat Nilai</div>
+    <div id="p-scores"></div>
+    <button onclick="resetProgress()" style="width:100%;padding:13px;background:#fee2e2;color:#991b1b;border:none;border-radius:50px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:18px;">🗑️ Reset Semua Progress</button>
+  </div>
+</div>
+
+<!-- ══════════════ BOTTOM NAV ══════════════ -->
+<nav class="bnav" id="bnav">
+  <div class="ni active" onclick="showScreen('home')" data-sc="home"><div class="ico">🏠</div><div class="lbl">Beranda</div></div>
+  <div class="ni" onclick="showScreen('study')" data-sc="study"><div class="ico">📖</div><div class="lbl">Materi</div></div>
+  <div class="ni" onclick="showScreen('game-screen')" data-sc="game-screen"><div class="ico">🎮</div><div class="lbl">Level</div></div>
+  <div class="ni" onclick="startExam()" data-sc="exam-screen"><div class="ico">📝</div><div class="lbl">Ujian</div></div>
+  <div class="ni" onclick="showScreen('progress-screen')" data-sc="progress-screen"><div class="ico">📊</div><div class="lbl">Progress</div></div>
+</nav>
+
+<script>
+// ═══════════════════════════════════════
+// DATA — MATERI
+// ═══════════════════════════════════════
+const MATERI=[
+  {id:'greenhouse',title:'Efek Rumah Kaca & Gas GRK',emoji:'🏭',color:'linear-gradient(135deg,#fce7f3,#fde68a)',fill:'#ec4899',chapter:'Bab 1',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Greenhouse_effect.svg/600px-Greenhouse_effect.svg.png',imgCap:'Ilustrasi Efek Rumah Kaca (Wikipedia)',
+    content:[
+      {type:'intro',title:'🔥 Apa itu Pemanasan Global?',body:`<p>Pemanasan global adalah <strong>naiknya suhu rata-rata Bumi</strong> akibat meningkatnya gas rumah kaca. Sejak era industri, suhu Bumi naik <strong>±1,2°C</strong> — kecil tapi dampaknya dahsyat!</p>`},
+      {type:'analogy',title:'Analogi Mobil',body:'Bumi = mobil diparkir di bawah matahari. Atmosfer = kaca mobil. Gas rumah kaca = kaca makin tebal. Makin tebal, makin panas di dalam!'},
+      {type:'block',title:'☀️ Proses Efek Rumah Kaca',body:`<ul><li>☀️ Sinar matahari menembus atmosfer, memanaskan permukaan Bumi</li><li>🌍 Bumi memancarkan panas kembali sebagai <strong>radiasi inframerah</strong></li><li>🏭 Gas rumah kaca <strong>menangkap</strong> radiasi ini, tidak membiarkannya keluar</li><li>🌡️ Akibatnya, suhu Bumi terus naik</li></ul>`},
+      {type:'key',title:'🧪 Gas Rumah Kaca Utama',points:['💨 <strong>CO₂</strong> — dari BBM & deforestasi. Kontribusi terbesar!','🐄 <strong>CH₄</strong> — dari peternakan, sawah, sampah. 80x lebih kuat dari CO₂!','🌱 <strong>N₂O</strong> — dari pupuk kimia & pembakaran.','❄️ <strong>Gas Industri (HFC)</strong> — dari AC & kulkas.']},
+      {type:'example',title:'Contoh Nyata',body:'Indonesia membakar hutan untuk lahan sawit → melepas CO₂ → efek rumah kaca makin kuat → suhu Bumi naik → cuaca ekstrem.'},
+      {type:'block',title:'🌳 Deforestasi',body:`<ul><li>Pohon penyerap CO₂ <strong>berkurang</strong></li><li>CO₂ tersimpan di pohon <strong>dilepas</strong> saat pembakaran</li><li>Indonesia kehilangan jutaan hektar hutan tiap tahun!</li></ul>`},
+      {type:'summary',points:['Efek rumah kaca alami itu perlu — tanpanya Bumi membeku (-18°C)!','Masalahnya: manusia membuat GRK berlebihan','CO₂, CH₄, N₂O adalah penyebab utama','Deforestasi memperparah dengan mengurangi penyerap CO₂']}
+    ]},
+  {id:'dampak',title:'Dampak Pemanasan Global',emoji:'🌊',color:'linear-gradient(135deg,#e0f2fe,#ede9fe)',fill:'#7dd3fc',chapter:'Bab 2',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Polar_Bear_ANWR.jpg/640px-Polar_Bear_ANWR.jpg',imgCap:'Habitat es kutub mencair (Wikipedia)',
+    content:[
+      {type:'intro',title:'🌡️ Dampak Kenaikan Suhu',body:`<p>Kenaikan 1–2°C sudah berdampak besar. Bayangkan jika mencapai 3–4°C!</p>`},
+      {type:'block',title:'🧊 Mencairnya Es & Naiknya Laut',body:`<ul><li>Es kutub mencair lebih cepat</li><li>Permukaan laut naik <strong>3–4 mm/tahun</strong></li><li>Jakarta, Semarang, Surabaya mengalami banjir rob makin parah</li></ul>`},
+      {type:'key',title:'🐠 Dampak Biodiversitas',points:['💀 Kepunahan spesies meningkat karena habitat berubah cepat','🦁 Hewan terpaksa migrasi ke tempat dingin — banyak gagal','🐦 Pola migrasi burung kacau','🌺 Tanaman berbunga di waktu salah']},
+      {type:'block',title:'🪸 Coral Bleaching',body:`<p>Suhu laut naik → karang stres → mengusir alga zooxanthellae → karang putih & mati</p><ul><li>Karang kehilangan 70–80% energinya</li><li>Karang = rumah 25% spesies laut</li><li>Jika karang mati, ekosistem laut hancur</li></ul>`},
+      {type:'analogy',title:'Analogi Coral Bleaching',body:'Bayangkan teman yang memberimu makan tiap hari pergi karena kepanasan. Tanpa makanan, kamu melemah dan bisa mati. Itulah yang terjadi pada karang!'},
+      {type:'block',title:'🌾 Ketahanan Pangan',body:`<ul><li>Curah hujan tidak menentu → gagal panen</li><li>Suhu terlalu panas merusak padi, jagung, gandum</li><li>Produksi turun → harga naik → krisis pangan</li></ul>`},
+      {type:'example',title:'Contoh Nyata',body:'Kota Pekalongan sudah sebagian tenggelam. Ratusan rumah terendam air laut permanen. Ini bukan masa depan — ini sudah terjadi sekarang!'},
+      {type:'summary',points:['Es mencair → laut naik → wilayah pesisir terancam','Coral bleaching merusak ekosistem laut','Ketahanan pangan terganggu akibat cuaca ekstrem','Dampak sosial: pengungsian, konflik, dan krisis']}
+    ]},
+  {id:'kerjasama',title:'Kerja Sama Dunia',emoji:'🌐',color:'linear-gradient(135deg,#d1fae5,#e0f2fe)',fill:'#6ee7b7',chapter:'Bab 3',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Paris_Agreement_Photo.jpg/640px-Paris_Agreement_Photo.jpg',imgCap:'Penandatanganan Perjanjian Paris 2015 (Wikipedia)',
+    content:[
+      {type:'intro',title:'🤝 Mengapa Perlu Kerja Sama?',body:`<p>Gas CO₂ yang dilepas di Amerika berdampak di Asia. Masalah global butuh solusi global!</p>`},
+      {type:'block',title:'🔬 IPCC (1988)',body:`<ul><li>Dibentuk PBB tahun <strong>1988</strong></li><li>Kumpulkan ribuan penelitian iklim dunia</li><li>Jadi dasar ilmiah kebijakan iklim global</li><li>Ibarat "dokter bumi" yang mendiagnosis kondisi planet kita</li></ul>`},
+      {type:'block',title:'📜 Protokol Kyoto (1997)',body:`<ul><li>Disepakati di <strong>Kyoto, Jepang</strong></li><li>Perjanjian internasional <strong>pertama yang mengikat hukum</strong></li><li>Hanya mewajibkan negara maju (Annex I)</li><li>Kelemahan: China, India, dan AS tidak terikat</li></ul>`},
+      {type:'block',title:'🌍 Perjanjian Paris (2015)',body:`<ul><li>Ditandatangani <strong>195 negara</strong></li><li>Target: jaga suhu <strong>di bawah 2°C</strong> (idealnya 1,5°C)</li><li>Setiap negara buat komitmen sendiri (NDC)</li><li>Indonesia komitmen kurangi emisi <strong>29–41%</strong> pada 2030</li></ul>`},
+      {type:'analogy',title:'Analogi Perjanjian Paris',body:'Seperti seluruh kelas sepakat menjaga kebersihan ruangan. Setiap murid berjanji sendiri-sendiri. Perjanjian Paris seperti itu, tapi skala dunia!'},
+      {type:'key',title:'📋 Perbandingan Cepat',points:['📅 <strong>IPCC (1988)</strong> — bukti ilmiah','📜 <strong>Protokol Kyoto (1997)</strong> — perjanjian mengikat pertama, negara maju','🌍 <strong>Perjanjian Paris (2015)</strong> — semua negara, target 2°C','🇮🇩 <strong>Indonesia</strong> — komitmen via REDD+ & energi terbarukan']},
+      {type:'summary',points:['IPCC menyediakan bukti ilmiah kebijakan iklim','Protokol Kyoto: perjanjian mengikat pertama (1997)','Perjanjian Paris: 195 negara, target suhu <2°C','Indonesia aktif dalam komitmen global']}
+    ]},
+  {id:'upaya',title:'Upaya Mengatasi Pemanasan',emoji:'🌱',color:'linear-gradient(135deg,#fef9c3,#d1fae5)',fill:'#fbbf24',chapter:'Bab 4',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Photovoltaik_Dachanlage_Hannover_-_Schwarze_Heide_-_1_MW.jpg/640px-Photovoltaik_Dachanlage_Hannover_-_Schwarze_Heide_-_1_MW.jpg',imgCap:'Panel surya: energi terbarukan (Wikipedia)',
+    content:[
+      {type:'intro',title:'💪 Kita Bisa Berbuat Sesuatu!',body:`<p>Setiap tindakan — sekecil apapun — memberi dampak nyata. Mari lihat apa yang bisa kita lakukan!</p>`},
+      {type:'key',title:'🙋 Upaya Individu',points:['💡 <strong>Hemat listrik</strong> — matikan lampu & cabut charger saat tidak dipakai','🚌 <strong>Kurangi kendaraan bermotor</strong> — naik angkot, sepeda, atau jalan kaki','🌳 <strong>Tanam pohon</strong> — satu pohon dewasa serap ±21 kg CO₂/tahun!','♻️ <strong>3R:</strong> Reduce, Reuse, Recycle','🥗 <strong>Kurangi daging</strong> — produksi sapi hasilkan banyak CH₄']},
+      {type:'block',title:'🏛️ Upaya Pemerintah Indonesia',body:`<ul><li>☀️ <strong>EBT</strong> — target 23% energi terbarukan 2025</li><li>🌳 <strong>REDD+</strong> — lindungi hutan tropis dari deforestasi</li><li>🚫 <strong>Moratorium Hutan</strong> — larang buka hutan primer baru</li><li>🌱 <strong>Reboisasi</strong> — tanam kembali hutan rusak</li></ul>`},
+      {type:'example',title:'Contoh Sukses Global',body:'Denmark: 50% listrik dari angin. Kosta Rika: 99% listrik dari EBT. Jerman: jutaan panel surya di atap rumah. Transisi energi bisa dilakukan!'},
+      {type:'analogy',title:'Analogi 3R',body:'"Reduce" = tidak beli botol plastik baru. "Reuse" = isi ulang botol yang sama. "Recycle" = daur ulang botol bekas. Jika miliaran orang melakukan ini, dampaknya luar biasa!'},
+      {type:'summary',points:['Individu bisa berkontribusi lewat gaya hidup ramah lingkungan','Pemerintah Indonesia aktif via REDD+, EBT, dan moratorium hutan','Dunia bekerja sama transisi ke energi terbarukan','Tidak ada yang terlalu kecil untuk memberi dampak!']}
+    ]}
+];
+
+// ═══════════════════════════════════════
+// DATA — SOAL (20 soal, mudah→sulit)
+// ═══════════════════════════════════════
+const QS=[
+  {q:'Apa yang dimaksud dengan efek rumah kaca?',o:['Proses pembakaran gas di dalam rumah kaca pertanian','Proses gas atmosfer menahan panas matahari sehingga suhu Bumi meningkat','Proses pembentukan awan hujan akibat uap air berlebih','Proses sinar matahari dipantulkan seluruhnya oleh lapisan ozon'],a:1,d:'Efek rumah kaca adalah proses pemanasan alami di mana gas tertentu (CO₂, CH₄, dll.) menyerap dan memancarkan kembali radiasi inframerah dari permukaan Bumi.',w:['A: Rumah kaca pertanian adalah bangunan bercocok tanam, tidak ada hubungannya dengan atmosfer.','C: Pembentukan awan adalah proses siklus air, bukan efek rumah kaca.','D: Lapisan ozon melindungi dari UV, berbeda dari gas rumah kaca.']},
+  {q:'Gas rumah kaca terbesar dari pembakaran bahan bakar fosil adalah...',o:['CH₄ (metana)','N₂O (dinitrogen oksida)','CO₂ (karbon dioksida)','HFC (hidrofluorokarbon)'],a:2,d:'CO₂ adalah gas rumah kaca utama dari pembakaran BBM (batu bara, minyak, gas). Menyumbang sekitar 76% emisi GRK global.',w:['A: CH₄ terutama dari peternakan & TPA sampah.','B: N₂O dari pupuk kimia & biomassa.','D: HFC dari AC & lemari es.']},
+  {q:'Coral bleaching terjadi karena...',o:['Air laut terlalu keruh karena polusi plastik','Kenaikan suhu air laut menyebabkan karang mengusir alga simbiotiknya','Penangkapan ikan berlebihan merusak struktur karang','Badai dan gelombang tinggi mematahkan terumbu karang'],a:1,d:'Coral bleaching terjadi karena kenaikan suhu air laut membuat karang stres dan mengusir alga zooxanthellae. Tanpa alga, karang kehilangan warna dan energinya.',w:['A: Polusi plastik berbahaya, tapi bukan penyebab bleaching massal.','C: Overfishing merusak ekosistem, tapi bukan penyebab bleaching.','D: Badai merusak karang secara fisik, berbeda dari bleaching.']},
+  {q:'IPCC adalah lembaga yang bertugas untuk...',o:['Membuat undang-undang emisi yang wajib dipatuhi semua negara','Mengumpulkan dan merangkum penelitian ilmiah perubahan iklim','Memberikan sanksi kepada negara yang melanggar perjanjian iklim','Mengelola dana bantuan iklim untuk negara berkembang'],a:1,d:'IPCC bertugas mengumpulkan, mengevaluasi, dan merangkum penelitian ilmiah perubahan iklim sebagai dasar kebijakan iklim dunia.',w:['A: IPCC tidak membuat undang-undang — hanya menyediakan bukti ilmiah.','C: IPCC tidak berwenang memberikan sanksi.','D: Dana iklim dikelola Green Climate Fund, bukan IPCC.']},
+  {q:'3R dalam pengelolaan sampah kepanjangan dari...',o:['Renovasi, Reparasi, Revitalisasi','Reklamasi, Restorasi, Reforestasi','Reduce, Reuse, Recycle','Rehabilitasi, Rekonstruksi, Redistribusi'],a:2,d:'3R = Reduce (mengurangi), Reuse (memakai ulang), Recycle (mendaur ulang). Program ini mengurangi sampah dan emisi dari produksi barang baru.',w:['A, B, D: Semua berawalan R, tapi bukan yang dimaksud dalam konteks pengelolaan sampah lingkungan.']},
+  {q:'Perjanjian Paris (2015) menetapkan target utama berupa...',o:['Menghilangkan seluruh emisi CO₂ pada tahun 2020','Membatasi kenaikan suhu global di bawah 2°C dibanding era pra-industri','Menutup semua PLTU batu bara di negara berkembang 2025','Mengalihkan 50% anggaran militer untuk mitigasi iklim'],a:1,d:'Perjanjian Paris 2015 menargetkan kenaikan suhu di bawah 2°C (idealnya 1,5°C) dibanding era pra-industri, disepakati 195 negara.',w:['A: Target nol emisi 2020 tidak realistis dan bukan isi Perjanjian Paris.','C: Tidak ada ketentuan khusus menutup PLTU pada 2025.','D: Perjanjian Paris tidak mengatur anggaran militer.']},
+  {q:'Deforestasi memperparah pemanasan global karena...',o:['Hutan menghasilkan gas beracun yang mencemari ozon','Penebangan meningkatkan kelembaban udara secara drastis','Berkurangnya pohon mengurangi penyerapan CO₂ sekaligus melepas CO₂ tersimpan','Hutan mencegah radiasi UV yang mempercepat pemanasan'],a:2,d:'Deforestasi memperparah pemanasan karena: (1) pohon yang dibakar melepas CO₂ tersimpan, dan (2) berkurangnya pohon mengurangi kapasitas serap CO₂ dari atmosfer.',w:['A: Hutan justru menghasilkan O₂ dan menyerap CO₂.','B: Kelembaban bukan faktor utama.','D: Lapisan ozon berbeda konteks dari efek rumah kaca.']},
+  {q:'Mana yang BUKAN dampak langsung pemanasan global?',o:['Naiknya permukaan laut mengancam kota pesisir','Meningkatnya frekuensi bencana alam seperti banjir dan kekeringan','Terjadinya gerhana matahari lebih sering akibat perubahan orbit Bumi','Gangguan ketahanan pangan akibat gagal panen'],a:2,d:'Gerhana matahari terjadi karena posisi Matahari-Bulan-Bumi — tidak ada hubungannya dengan pemanasan global. Orbit Bumi tidak berubah karena pemanasan.',w:['A: Benar — naiknya permukaan laut adalah dampak nyata.','B: Benar — bencana alam makin sering terjadi.','D: Benar — ketahanan pangan terganggu perubahan iklim.']},
+  {q:'Program REDD+ yang diterapkan Indonesia bertujuan untuk...',o:['Meningkatkan produksi batu bara dengan teknologi bersih','Mengembangkan reaktor nuklir sebagai energi alternatif','Mengurangi emisi dari deforestasi dan kerusakan hutan','Membangun kota-kota baru bebas kendaraan bermotor'],a:2,d:'REDD+ (Reducing Emissions from Deforestation and Forest Degradation) memberikan insentif kepada negara berkembang untuk menjaga hutan dan mengurangi emisi dari deforestasi.',w:['A: Batu bara adalah BBM yang justru ingin dikurangi.','B: Nuklir adalah isu terpisah dari REDD+.','D: Kota bebas kendaraan tidak berkaitan dengan REDD+.']},
+  {q:'Gas metana (CH₄) dianggap lebih berbahaya dari CO₂ karena...',o:['CH₄ diproduksi dalam jumlah jauh lebih banyak dari CO₂','Kemampuan CH₄ menahan panas dalam 20 tahun sekitar 80x lebih kuat dari CO₂','CH₄ merusak lapisan ozon secara langsung','CH₄ bertahan di atmosfer ratusan tahun lebih lama dari CO₂'],a:1,d:'Dalam 20 tahun, potensi pemanasan CH₄ sekitar 80x lebih besar dari CO₂. Namun CH₄ bertahan lebih singkat (±12 tahun) dibanding CO₂ (ratusan tahun).',w:['A: CO₂ justru diproduksi dalam jumlah JAUH lebih banyak.','C: CH₄ tidak merusak ozon secara langsung — itu adalah CFC.','D: Sebaliknya, CH₄ bertahan LEBIH SINGKAT di atmosfer.']},
+  {q:'Protokol Kyoto berbeda dari Perjanjian Paris karena...',o:['Protokol Kyoto melibatkan lebih banyak negara','Protokol Kyoto hanya mewajibkan negara maju, sementara Paris melibatkan semua negara','Perjanjian Paris dibuat sebelum terbentuknya UNFCCC','Protokol Kyoto menargetkan pengurangan suhu, Paris menargetkan emisi'],a:1,d:'Perbedaan utama: Protokol Kyoto (1997) hanya mengikat negara Annex I (negara industri), sementara Perjanjian Paris (2015) melibatkan semua negara untuk membuat komitmen sendiri (NDC).',w:['A: Perjanjian Paris melibatkan lebih banyak negara (195).','C: UNFCCC adalah dasar dari kedua perjanjian, dibuat lebih dulu.','D: Keduanya menargetkan pengurangan emisi, bukan suhu secara langsung.']},
+  {q:'Coral bleaching massal yang melanda Great Barrier Reef terutama disebabkan...',o:['Penambangan pasir laut yang meningkat','Anomali suhu permukaan laut di atas rata-rata selama berminggu-minggu','Penurunan salinitas akibat curah hujan berlebih','Pencemaran nutrien dari limbah pertanian'],a:1,d:'Coral bleaching massal dipicu anomali suhu permukaan laut lebih tinggi dari biasanya. Bahkan kenaikan 1–2°C selama 4–6 minggu sudah cukup memicu bleaching massal.',w:['A: Penambangan pasir merusak secara fisik, bukan penyebab bleaching massal.','C: Penurunan salinitas bisa stres karang, tapi bukan pemicu bleaching massal.','D: Polusi nutrien menyebabkan eutrofikasi, berbeda dengan bleaching.']},
+  {q:'Dampak pemanasan global paling mengkhawatirkan untuk ketahanan pangan adalah...',o:['CO₂ tinggi membuat tanaman tumbuh lebih subur sehingga terjadi over-produksi pangan','Perubahan pola curah hujan tidak menentu dan kenaikan suhu melebihi batas toleransi tanaman','Berkurangnya tenaga kerja pertanian karena migrasi ke kota','Menurunnya permintaan produk pertanian karena perubahan selera'],a:1,d:'Perubahan pola curah hujan (banjir-kekeringan tak menentu) dan kenaikan suhu melebihi toleransi tanaman pokok (padi, gandum) adalah ancaman terbesar ketahanan pangan.',w:['A: CO₂ tinggi bisa meningkatkan pertumbuhan daun, tapi kualitas nutrisi menurun dan tanaman tetap terganggu suhu tinggi.','C: Migrasi ke kota adalah faktor sosial-ekonomi, bukan dampak langsung.','D: Perubahan selera tidak ada hubungannya dengan pemanasan global.']},
+  {q:'Pernyataan paling tepat tentang hubungan deforestasi tropis dan perubahan iklim...',o:['Deforestasi tropis hanya berdampak lokal karena hutan bersifat mandiri','Hutan tropis berfungsi ganda sebagai penyerap karbon dan pengatur siklus air global','Pembukaan lahan hutan meningkatkan albedo sehingga justru mendinginkan suhu','Deforestasi hanya bermasalah bagi biodiversitas, tidak terkait emisi GRK'],a:1,d:'Hutan tropis berperan ganda: menyerap CO₂ (carbon sink) dan mengatur siklus air global melalui transpirasi. Hilangnya hutan memperparah efek rumah kaca sekaligus mengganggu pola hujan global.',w:['A: Dampak deforestasi bersifat global, bukan hanya lokal.','C: Efek pendinginan dari albedo jauh lebih kecil dari efek pemanasan akibat pelepasan karbon.','D: Deforestasi jelas berkaitan dengan emisi GRK karena pohon menyimpan karbon.']},
+  {q:'NDC (Nationally Determined Contribution) dalam Perjanjian Paris adalah...',o:['Dana wajib setiap negara kepada UNFCCC sebagai kompensasi emisi','Komitmen pengurangan emisi yang dibuat secara mandiri oleh setiap negara','Protokol teknis yang menetapkan metode pengukuran emisi karbon','Lembaga pengawas yang memverifikasi laporan emisi setiap negara'],a:1,d:'NDC adalah dokumen komitmen iklim yang dibuat mandiri oleh setiap negara, berisi target pengurangan emisi dan rencana adaptasi. Setiap negara bebas menentukan ambisi dan strateginya.',w:['A: NDC adalah dokumen komitmen, bukan dana.','C: NDC bukan protokol teknis pengukuran.','D: NDC bukan lembaga pengawas.']},
+  {q:'Umpan balik positif iklim yang paling mengkhawatirkan ilmuwan adalah...',o:['Produksi makanan naik akibat CO₂ tinggi yang diserap tanaman','Mencairnya es Arktik mengurangi albedo sehingga Bumi serap lebih banyak panas dan mempercepat pencairan','Hujan lebat meningkatkan kelembaban dan memperlambat kenaikan suhu','Meluasnya hutan tropis akibat suhu hangat yang serap lebih banyak CO₂'],a:1,d:'Ice-albedo feedback loop: es putih memantulkan 80–90% sinar matahari (albedo tinggi). Ketika mencair dan terganti air laut gelap yang hanya memantulkan 6%, lebih banyak panas diserap, mempercepat pencairan. Arktik menghangat 4x lebih cepat dari rata-rata global!',w:['A: Efek CO₂ terhadap pertumbuhan tanaman kompleks, bukan umpan balik positif yang mengkhawatirkan.','C: Ini mekanisme yang memperlambat, bukan mempercepat pemanasan.','D: Perluasan hutan terbatas dan prosesnya jauh lebih lambat.']},
+  {q:'Kritik utama terhadap Protokol Kyoto adalah...',o:['Hanya fokus pada pengurangan metana, mengabaikan CO₂','Negara berkembang dengan emisi besar seperti China dan India tidak wajib mengurangi emisi','Protokol ini hanya berlaku satu tahun','IPCC tidak dilibatkan dalam penyusunannya'],a:1,d:'Kelemahan utama Protokol Kyoto: China, India, dan negara berkembang lain tidak terikat kewajiban pengurangan emisi. AS juga menolak meratifikasi, membuat dampaknya sangat terbatas.',w:['A: Protokol Kyoto mencakup 6 gas GRK termasuk CO₂.','C: Periode komitmen pertama 2008–2012 (5 tahun), bukan satu tahun.','D: IPCC justru menjadi dasar ilmiah dari Protokol Kyoto.']},
+  {q:'Pernyataan paling akurat tentang siklus karbon dan bahan bakar fosil...',o:['Pembakaran hutan tidak signifikan karena karbon akan diserap hutan baru','Pelepasan CO₂ dari BBM sangat berbeda karena fosil menyimpan karbon berusia jutaan tahun yang seharusnya tidak di atmosfer','Lautan tidak berperan dalam siklus karbon global','Fotosintesis tumbuhan menghasilkan CO₂, bukan menyerapnya'],a:1,d:'Bahan bakar fosil menyimpan karbon yang telah "terkubur" jutaan tahun, jauh dari siklus karbon aktif. Membakarnya berarti memasukkan karbon purba ke atmosfer, jauh melebihi kemampuan alam menyerapnya kembali.',w:['A: Hutan baru memerlukan puluhan tahun tumbuh — jauh lebih lambat dari pelepasan CO₂ pembakaran.','C: Lautan adalah penyerap karbon terbesar (menyerap ±30% emisi manusia).','D: Sebaliknya, fotosintesis menyerap CO₂ dan menghasilkan O₂.']},
+  {q:'"Loss and damage" dalam negosiasi iklim global mengacu pada...',o:['Kerugian perusahaan asuransi akibat bencana iklim','Kompensasi dari negara industri kepada negara rentan yang paling terdampak perubahan iklim namun paling sedikit berkontribusi pada emisi','Kerusakan infrastruktur selama negosiasi iklim','Biaya yang ditanggung negara berkembang untuk membeli teknologi hijau'],a:1,d:'"Loss and damage" adalah isu keadilan iklim: negara kecil & berkembang (Bangladesh, Pulau Marshall) hampir tidak berkontribusi pada emisi global tapi paling rentan terhadap dampaknya. Mereka menuntut kompensasi dari negara industri.',w:['A: Bukan tentang asuransi komersial.','C: Bukan tentang kerusakan fisik saat negosiasi.','D: Bukan tentang biaya teknologi hijau.']},
+  {q:'Mengapa ilmuwan menyebut perubahan iklim sebagai "krisis" berdasarkan data ilmiah?',o:['Media massa memilih kata "krisis" untuk menarik perhatian publik','Kecepatan perubahan iklim melampaui kemampuan adaptasi ekosistem, dan tipping points dapat menyebabkan perubahan tidak dapat dibalik','Semua negara sudah menyatakan keadaan darurat iklim resmi','Biaya mitigasi sudah melebihi GDP beberapa negara besar'],a:1,d:'Konsep "tipping points": jika es Greenland mencair total, laut naik 7m secara permanen. Jika permafrost Siberia mencair, jutaan ton CH₄ terlepas masif. Kecepatan perubahan iklim saat ini 100x lebih cepat dari perubahan iklim alami.',w:['A: Istilah "krisis" didasarkan data ilmiah IPCC, bukan hanya media.','C: Tidak semua negara menyatakan darurat iklim.','D: Biaya krisis iklim memang besar, tapi bukan alasan utama penyebutan krisis.']}
+];
+
+// ═══════════════════════════════════════
+// GAME NODES (Peta Level)
+// ═══════════════════════════════════════
+const GNODES=[
+  {id:'n1',label:'Tutorial',icon:'🌿',lv:'lv-1',xpReq:0,qCount:3,xpReward:30,desc:'Mulai perjalananmu! 3 soal dasar tentang pemanasan global.',qIds:[0,1,4]},
+  {id:'n2',label:'Hutan',icon:'🌳',lv:'lv-2',xpReq:25,qCount:4,xpReward:40,desc:'Pelajari efek rumah kaca dan gas GRK.',qIds:[2,3,6,7]},
+  {id:'n3',label:'Lautan',icon:'🌊',lv:'lv-3',xpReq:60,qCount:4,xpReward:50,desc:'Dampak pada ekosistem laut dan biodiversitas.',qIds:[8,9,11,12]},
+  {id:'n4',label:'Kota',icon:'🏙️',lv:'lv-4',xpReq:105,qCount:4,xpReward:55,desc:'Kerja sama dunia dan perjanjian iklim.',qIds:[5,10,13,14]},
+  {id:'n5',label:'Gunung Es',icon:'🏔️',lv:'lv-5',xpReq:155,qCount:4,xpReward:65,desc:'Dampak global dan feedback loop.',qIds:[15,16,17,18]},
+  {id:'n6',label:'Laboratorium',icon:'🔬',lv:'lv-6',xpReq:215,qCount:5,xpReward:75,desc:'Sains iklim tingkat lanjut.',qIds:[0,5,10,15,19]},
+  {id:'n7',label:'BOSS 🔥',icon:'🌋',lv:'boss',xpReq:285,qCount:8,xpReward:120,desc:'Tantangan akhir! 8 soal campuran tingkat sulit. Berikan yang terbaik!',qIds:[12,13,14,15,16,17,18,19]}
+];
+
+// ═══════════════════════════════════════
+// LEVELS
+// ═══════════════════════════════════════
+const LEVELS=[
+  {min:0,max:100,name:'Pemula Hijau',emoji:'🌱'},
+  {min:100,max:250,name:'Penjaga Bumi',emoji:'🌿'},
+  {min:250,max:500,name:'Aktivis Iklim',emoji:'🌳'},
+  {min:500,max:900,name:'Pahlawan Bumi',emoji:'🌍'},
+  {min:900,max:1500,name:'Guardian Iklim',emoji:'⚡'},
+  {min:1500,max:9999,name:'Legenda Hijau',emoji:'⭐'},
+];
+
+const BADGES=[
+  {id:'first_read',icon:'📖',name:'Pembaca Pertama'},{id:'half_mat',icon:'📚',name:'Setengah Jalan'},
+  {id:'all_mat',icon:'🎓',name:'Baca Semua'},{id:'first_quiz',icon:'🧠',name:'Quiz Pertama'},
+  {id:'quiz_80',icon:'🏆',name:'Nilai 80+'},{id:'quiz_100',icon:'💯',name:'Nilai Sempurna'},
+  {id:'streak3',icon:'🔥',name:'3 Hari'},{id:'streak7',icon:'💎',name:'7 Hari'},
+  {id:'exam_pass',icon:'📝',name:'Lulus Ujian'},{id:'exam_80',icon:'🥇',name:'Ujian 80+'},
+  {id:'boss_cleared',icon:'🌋',name:'Kalahkan Boss'},{id:'all_nodes',icon:'🗺️',name:'Peta Lengkap'},
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let ST={xp:0,level:1,streak:0,lastDate:'',matRead:{},quizDone:0,totalSec:0,badges:{},nodesDone:{},scores:[],examScores:[]};
+function save(){localStorage.setItem('ecolearn_v3',JSON.stringify(ST));}
+function load(){const s=localStorage.getItem('ecolearn_v3');if(s){try{ST=JSON.parse(s);}catch(e){}}updateStreak();}
+function updateStreak(){const t=new Date().toDateString(),y=new Date(Date.now()-86400000).toDateString();if(ST.lastDate===t)return;ST.streak=ST.lastDate===y?ST.streak+1:1;ST.lastDate=t;save();}
+function getLv(){return LEVELS[Math.min(ST.level-1,LEVELS.length-1)];}
+function addXP(n,src){
+  const oldLv=ST.level; ST.xp+=n; save();
+  const li=LEVELS.findIndex(l=>ST.xp>=l.min&&ST.xp<l.max);
+  const newLv=li>=0?li+1:LEVELS.length;
+  if(newLv>oldLv){ST.level=newLv;save();showLvUp(LEVELS[newLv-1]);}
+  refreshXPBars(); checkBadges();
+  if(src!=='silent')showToast('✨ +'+n+' XP!');
+}
+
+// ═══════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════
+let tInterval=null,tSec=0,tRunning=false;
+function toggleTimer(){if(tRunning){clearInterval(tInterval);tRunning=false;document.getElementById('timer-start-btn').textContent='▶ Lanjut';document.getElementById('timer-start-btn').classList.remove('on');}else{tRunning=true;document.getElementById('timer-start-btn').textContent='⏸ Jeda';document.getElementById('timer-start-btn').classList.add('on');tInterval=setInterval(()=>{tSec++;ST.totalSec++;if(tSec%60===0)save();updateTimerDisp();},1000);}}
+function resetTimer(){clearInterval(tInterval);tRunning=false;tSec=0;updateTimerDisp();document.getElementById('timer-start-btn').textContent='▶ Mulai';document.getElementById('timer-start-btn').classList.remove('on');}
+function updateTimerDisp(){const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');const el=document.getElementById('study-timer');if(el)el.textContent=m+':'+s;}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+let curScreen='home',prevSc='home';
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('active',n.dataset.sc===id));
+  prevSc=curScreen; curScreen=id;
+  if(id==='home')refreshHome();
+  if(id==='study')renderStudyList();
+  if(id==='game-screen')renderGameMap();
+  if(id==='progress-screen')renderProgress();
+}
+function goBack(){showScreen(prevSc==='home'||prevSc===curScreen?'home':prevSc);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function showLvUp(lv){const o=document.getElementById('lvup-overlay');document.getElementById('lvup-emoji').textContent=lv.emoji;document.getElementById('lvup-title').textContent='LEVEL NAIK!';document.getElementById('lvup-sub').textContent='Kamu sekarang: '+lv.name;document.getElementById('lvup-badge').textContent=lv.emoji;o.classList.add('show');}
+function closeLvUp(){document.getElementById('lvup-overlay').classList.remove('show');}
+
+function startApp(){load();showScreen('home');document.getElementById('bnav').style.display='flex';buildStars();}
+
+// ═══════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════
+function refreshHome(){
+  const lv=getLv();
+  document.getElementById('xp-lv-lbl').textContent='Level '+ST.level+' · '+lv.name;
+  document.getElementById('xp-title-h').textContent=lv.emoji+' '+lv.name;
+  document.getElementById('streak-display').textContent='🔥 '+ST.streak+' hari';
+  const s2=document.getElementById('streak2');if(s2)s2.textContent='🔥 '+ST.streak+' hari';
+  refreshXPBars();
+  document.getElementById('s-mat').textContent=Object.keys(ST.matRead).length;
+  document.getElementById('s-quiz').textContent=ST.quizDone;
+  const mins=Math.floor(ST.totalSec/60);
+  document.getElementById('s-time').textContent=mins>59?Math.floor(mins/60)+'j'+(mins%60)+'m':mins+'m';
+  renderMateriGrid(); renderBadges();
+}
+function refreshXPBars(){
+  const lv=getLv();
+  const pct=Math.min(100,((ST.xp-lv.min)/(lv.max-lv.min))*100);
+  ['xp-bar','g-xp-bar'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.width=pct+'%';});
+  const cur=document.getElementById('xp-cur');if(cur)cur.textContent=ST.xp+' XP';
+  const nxt=document.getElementById('xp-nxt');if(nxt)nxt.textContent=lv.max+' XP';
+  const gcur=document.getElementById('g-xp-cur');if(gcur)gcur.textContent=ST.xp+' XP';
+  const gnxt=document.getElementById('g-xp-nxt');if(gnxt)gnxt.textContent=lv.max+' XP';
+  const gll=document.getElementById('g-lv-lbl');if(gll)gll.textContent='Level '+ST.level;
+  const gln=document.getElementById('g-lv-name');if(gln)gln.textContent=getLv().emoji+' '+getLv().name;
+  const gpill=document.getElementById('game-xp-pill');if(gpill)gpill.textContent='⭐ '+ST.xp+' XP';
+}
+function renderMateriGrid(){
+  const g=document.getElementById('mgrid');if(!g)return;
+  g.innerHTML=MATERI.map((m,i)=>{const d=!!ST.matRead[m.id];return`<div class="mcard ${d?'done':'new'}" onclick="openMateri(${i})" style="animation-delay:${i*.07}s;animation:pop .35s ease forwards;"><span class="mbadge">${d?'✓ Selesai':'Baru'}</span><div class="me">${m.emoji}</div><div class="mt">${m.title}</div><div class="ms">${m.chapter}</div><div class="mpb"><div class="mpf" style="background:${m.fill};width:${d?100:0}%"></div></div></div>`;}).join('');
+}
+function renderBadges(){
+  const r=document.getElementById('brow');if(!r)return;
+  r.innerHTML=BADGES.map(b=>`<div class="bitem ${ST.badges[b.id]?'':'locked'}"><div class="bii">${b.icon}</div><div class="bin">${b.name}</div></div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// STUDY LIST
+// ═══════════════════════════════════════
+function renderStudyList(){
+  const l=document.getElementById('slist');if(!l)return;
+  l.innerHTML=MATERI.map((m,i)=>{const d=!!ST.matRead[m.id];return`<div class="si2" onclick="openMateri(${i})"><div class="si2-ico" style="background:${d?'#d1fae5':'#ede9fe'}">${m.emoji}</div><div class="si2-info"><div class="si2-title">${m.title}</div><div class="si2-sub">${m.chapter} · ${d?'✓ Sudah dibaca':'Belum dibaca'}</div></div><div class="si2-arr">›</div></div>`;}).join('');
+}
+
+// ═══════════════════════════════════════
+// MATERI DETAIL
+// ═══════════════════════════════════════
+function openMateri(idx){
+  const m=MATERI[idx]; prevSc=curScreen;
+  showScreen('materi-detail');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  let html=`<div class="mhero" style="background:${m.color}">${m.emoji}</div><div class="mtitle">${m.title}</div><div class="mdesc">${m.chapter} · Pemanasan Global</div>`;
+  if(m.img)html+=`<img src="${m.img}" class="cimg" alt="${m.title}" onerror="this.style.display='none'"><div class="capt">${m.imgCap}</div>`;
+  m.content.forEach(b=>{
+    if(b.type==='intro'||b.type==='block')html+=`<div class="cblock pop-in"><div class="cbtitle">${b.title}</div><div class="cbbody">${b.body}</div></div>`;
+    else if(b.type==='analogy')html+=`<div class="abox pop-in"><div class="at">💡 Analogi</div><div class="ab">${b.body}</div></div>`;
+    else if(b.type==='example')html+=`<div class="ebox pop-in"><div class="et">📌 Contoh Nyata</div><div class="ab">${b.body}</div></div>`;
+    else if(b.type==='key')html+=`<div class="cblock pop-in"><div class="cbtitle">${b.title}</div><div class="kbox"><div class="kt">Poin Penting:</div>${b.points.map(p=>`<div class="kpt"><div class="kd"></div><div>${p}</div></div>`).join('')}</div></div>`;
+    else if(b.type==='summary')html+=`<div class="sbox pop-in"><h4>📌 Ringkasan Bab</h4><ul>${b.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;
+  });
+  html+=`<button onclick="markDone('${m.id}')" style="width:100%;padding:15px;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:none;border-radius:50px;font-weight:900;font-size:.95rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:18px;transition:all .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">✅ Tandai Sudah Baca (+20 XP)</button>`;
+  document.getElementById('mat-content').innerHTML=html;
+  document.getElementById('materi-detail').scrollTop=0;
+}
+function markDone(id){
+  if(!ST.matRead[id]){ST.matRead[id]=true;addXP(20,'silent');save();checkBadges();showToast('📖 +20 XP! Materi selesai!');}
+  else showToast('✅ Sudah kamu baca sebelumnya!');
+}
+
+// ═══════════════════════════════════════
+// QUIZ LATIHAN
+// ═══════════════════════════════════════
+let qAns=[],qDone=false;
+function startQuiz(){
+  prevSc=curScreen; showScreen('quiz-screen');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  qAns=new Array(QS.length).fill(null); qDone=false; renderQuiz();
+}
+function renderQuiz(){
+  let html=`<div class="qhdr"><div class="qprow"><span class="qpnum">📝 ${QS.length} Soal</span><span class="qtimer" id="ql-timer">00:00</span></div><div class="qpbar"><div class="qpfill" id="ql-prog" style="width:0%"></div></div></div>`;
+  QS.forEach((q,qi)=>{
+    html+=`<div class="qcard" id="qc-${qi}"><div class="qnum">Soal ${qi+1} / ${QS.length}</div><div class="qtext">${q.q}</div><div class="opts">${q.o.map((o,oi)=>`<button class="opt" id="qo-${qi}-${oi}" onclick="pickOpt(${qi},${oi})"><span class="ol">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div></div>`;
+  });
+  html+=`<button class="qfinbtn" onclick="finishQuiz()">🏁 Selesai & Lihat Nilai</button>`;
+  document.getElementById('quiz-content').innerHTML=html;
+  document.getElementById('quiz-screen').scrollTop=0;
+  // quiz latihan timer (display only)
+  let qs=0;const qi=setInterval(()=>{if(qDone){clearInterval(qi);return;}qs++;const m=String(Math.floor(qs/60)).padStart(2,'0'),s=String(qs%60).padStart(2,'0');const el=document.getElementById('ql-timer');if(el)el.textContent=m+':'+s;},1000);
+}
+function pickOpt(qi,oi){
+  if(qDone)return;
+  qAns[qi]=oi;
+  for(let i=0;i<4;i++){const el=document.getElementById(`qo-${qi}-${i}`);if(el)el.classList.toggle('sel',i===oi);}
+  const answered=qAns.filter(a=>a!==null).length;
+  const prog=document.getElementById('ql-prog');if(prog)prog.style.width=(answered/QS.length*100)+'%';
+}
+function finishQuiz(){
+  qDone=true;
+  let correct=0; qAns.forEach((a,i)=>{if(a===QS[i].a)correct++;});
+  const score=Math.round(correct/QS.length*100);
+  addXP(Math.round(score/2),'silent'); ST.quizDone++; ST.scores.push({type:'quiz',score,date:new Date().toLocaleDateString()}); save(); checkBadges();
+  const msgs=score>=90?'Luar biasa! 🌟':score>=70?'Bagus! Terus semangat 💪':score>=50?'Cukup baik, pelajari lagi 📖':'Jangan menyerah, review materi dulu! 🌱';
+  let html=`<div class="rcard pop-in"><div style="font-size:.78rem;opacity:.8;">Nilai Kamu</div><div class="rscore">${score}</div><div class="rmsg">${msgs}</div><div class="rstats"><div class="rst"><div class="rsv">${correct}</div><div class="rsl">Benar</div></div><div class="rst"><div class="rsv">${QS.length-correct}</div><div class="rsl">Salah</div></div><div class="rst"><div class="rsv">+${Math.round(score/2)}</div><div class="rsl">XP</div></div></div></div>`;
+  html+=`<div class="stitle">📋 Pembahasan Soal</div>`;
+  QS.forEach((q,qi)=>{
+    const ua=qAns[qi],ok=ua===q.a;
+    html+=`<div class="dblock"><div class="dq"><strong>Soal ${qi+1}:</strong> ${q.q}</div><div class="cans">✅ <div><strong>Benar: ${['A','B','C','D'][q.a]}.</strong> ${q.o[q.a]}</div></div>${ua!==null&&!ok?`<div class="wans">❌ <div><strong>Jawabanmu: ${['A','B','C','D'][ua]}.</strong> ${q.o[ua]}</div></div>`:''}<div class="dreason"><strong>Pembahasan:</strong> ${q.d}<br><br><strong>Mengapa pilihan lain salah:</strong><br>${q.w.map(w=>'• '+w).join('<br>')}</div></div>`;
+  });
+  html+=`<button onclick="startQuiz()" class="qfinbtn" style="margin-top:8px;">🔄 Coba Lagi</button><button onclick="showScreen('home')" style="width:100%;padding:13px;background:var(--lav-light);color:var(--lav-dark);border:none;border-radius:50px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:9px;">🏠 Beranda</button>`;
+  document.getElementById('quiz-content').innerHTML=html;
+  document.getElementById('quiz-screen').scrollTop=0;
+}
+
+// ═══════════════════════════════════════
+// SIMULASI UJIAN
+// ═══════════════════════════════════════
+let examAns=[],examDone=false,examTimer=null,examSec=30*60,examQs=[],examCurQ=0;
+function startExam(customQs){
+  // Shuffle dan pilih soal
+  examQs=customQs?[...customQs]:shuffleArr([...Array(QS.length).keys()]).slice(0,20);
+  examAns=new Array(examQs.length).fill(null);
+  examDone=false; examCurQ=0;
+  prevSc=curScreen; showScreen('exam-screen');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  // Reset timer
+  examSec=30*60; if(examTimer)clearInterval(examTimer);
+  updateExamCountdown();
+  examTimer=setInterval(()=>{
+    examSec--;
+    if(examSec<=0){clearInterval(examTimer);finishExam(true);}
+    updateExamCountdown();
+    const el=document.getElementById('exam-countdown');
+    if(el)el.className='exam-countdown'+(examSec<=300?' warn':'');
+  },1000);
+  renderExamQ(0);
+}
+function updateExamCountdown(){const m=String(Math.floor(examSec/60)).padStart(2,'0'),s=String(examSec%60).padStart(2,'0');const el=document.getElementById('exam-countdown');if(el)el.textContent=m+':'+s;}
+function exitExam(){if(!examDone&&!confirm('Keluar dari ujian? Progress akan hilang.'))return;if(examTimer)clearInterval(examTimer);showScreen('home');}
+function renderExamQ(qi){
+  examCurQ=qi;
+  const idx=examQs[qi]; const q=QS[idx];
+  // Update progress bar
+  const fp=document.getElementById('exam-prog-fill');if(fp)fp.style.width=((qi+1)/examQs.length*100)+'%';
+  // Nav dots
+  const navHtml=examQs.map((_,i)=>`<button class="enav-dot ${examAns[i]!==null?'answered':''} ${i===qi?'current':''}" onclick="renderExamQ(${i})">${i+1}</button>`).join('');
+  let html=`<div class="exam-qcard pop-in"><div class="exam-qnum">Soal ${qi+1} / ${examQs.length}</div><div class="exam-qtext">${q.q}</div>${q.o.map((o,oi)=>`<button class="exam-opt ${examAns[qi]===oi?'sel':''}" onclick="pickExamOpt(${qi},${oi})"><span class="eol">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>`;
+  html+=`<div style="display:flex;gap:8px;margin:10px 0;">${qi>0?`<button onclick="renderExamQ(${qi-1})" style="flex:1;padding:11px;background:rgba(255,255,255,.1);color:#c4b5fd;border:1px solid rgba(167,139,250,.3);border-radius:50px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">← Sebelumnya</button>`:'<div style="flex:1"></div>'}${qi<examQs.length-1?`<button onclick="renderExamQ(${qi+1})" style="flex:1;padding:11px;background:rgba(167,139,250,.2);color:#c4b5fd;border:1px solid rgba(167,139,250,.4);border-radius:50px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">Berikutnya →</button>`:'<div style="flex:1"></div>'}</div>`;
+  html+=`<div style="margin:12px 0 8px;"><div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:6px;font-weight:700;">Navigasi Soal:</div><div class="exam-nav">${navHtml}</div></div>`;
+  html+=`<button class="exam-fin-btn" onclick="finishExam(false)">🏁 Kumpulkan Jawaban</button>`;
+  document.getElementById('exam-content').innerHTML=html;
+}
+function pickExamOpt(qi,oi){
+  if(examDone)return;
+  examAns[qi]=oi;
+  renderExamQ(qi);
+}
+function finishExam(timeout){
+  if(examTimer)clearInterval(examTimer);
+  examDone=true;
+  const timeTaken=(30*60)-examSec;
+  let correct=0; examAns.forEach((a,i)=>{if(a===QS[examQs[i]].a)correct++;});
+  const score=Math.round(correct/examQs.length*100);
+  const unanswered=examAns.filter(a=>a===null).length;
+  const xpEarned=Math.round(score*0.6+correct*2);
+  addXP(xpEarned,'silent'); ST.quizDone++; ST.examScores.push({score,correct,wrong:examQs.length-correct-unanswered,unanswered,time:timeTaken,date:new Date().toLocaleDateString()}); save(); checkBadges();
+  const grade=score>=90?'A':score>=80?'B':score>=70?'C':score>=60?'D':'E';
+  const msgs=score>=90?'Nilai sempurna! 🌟':score>=80?'Sangat baik! 💪':score>=70?'Lulus dengan baik 👍':score>=60?'Pas lulus, perlu latihan lebih':' Di bawah KKM, semangat belajar lagi!';
+  const mm=String(Math.floor(timeTaken/60)).padStart(2,'0'),ss=String(timeTaken%60).padStart(2,'0');
+  document.getElementById('exam-prog-fill').style.width='100%';
+  let html=`${timeout?'<div style="background:#ef4444;color:#fff;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin-bottom:12px;">⏰ Waktu Habis!</div>':''}<div class="exam-result-card pop-in"><div style="font-size:.78rem;color:#c4b5fd;margin-bottom:4px;">Nilai Ujian</div><div class="exam-grade">${grade}</div><div class="exam-grade-label">${score} / 100</div><div class="exam-grade-msg">${msgs}</div><div class="exam-stats-grid"><div class="exam-st"><div class="exam-sv" style="color:#34d399;">${correct}</div><div class="exam-sl">Benar</div></div><div class="exam-st"><div class="exam-sv" style="color:#f87171;">${examQs.length-correct-unanswered}</div><div class="exam-sl">Salah</div></div><div class="exam-st"><div class="exam-sv" style="color:#fbbf24;">${unanswered}</div><div class="exam-sl">Kosong</div></div><div class="exam-st"><div class="exam-sv" style="color:#a78bfa;">+${xpEarned}</div><div class="exam-sl">XP</div></div></div><div style="margin-top:10px;font-size:.78rem;color:rgba(255,255,255,.6);">⏱ Waktu: ${mm}:${ss}</div></div>`;
+  html+=`<div style="color:#c4b5fd;font-size:.9rem;font-weight:800;margin:14px 0 10px;">📋 Pembahasan Lengkap</div>`;
+  examQs.forEach((idx,qi)=>{
+    const q=QS[idx],ua=examAns[qi],ok=ua===q.a;
+    html+=`<div style="background:rgba(255,255,255,.05);backdrop-filter:blur(6px);border-radius:16px;padding:14px;margin-bottom:9px;border:1px solid ${ok?'rgba(52,211,153,.3)':'rgba(248,113,113,.2)'};">
+      <div style="font-size:.82rem;font-weight:700;color:#fff;margin-bottom:8px;"><span style="color:${ok?'#34d399':'#f87171'};margin-right:6px;">${ok?'✅':'❌'}</span>Soal ${qi+1}: ${q.q}</div>
+      <div style="background:rgba(52,211,153,.1);border-radius:10px;padding:8px 10px;font-size:.8rem;font-weight:700;color:#34d399;margin-bottom:6px;">✅ Benar: ${['A','B','C','D'][q.a]}. ${q.o[q.a]}</div>
+      ${ua!==null&&!ok?`<div style="background:rgba(248,113,113,.1);border-radius:10px;padding:8px 10px;font-size:.8rem;font-weight:700;color:#f87171;margin-bottom:6px;">❌ Jawabanmu: ${['A','B','C','D'][ua]}. ${q.o[ua]}</div>`:''}
+      ${ua===null?`<div style="background:rgba(251,191,36,.1);border-radius:10px;padding:8px 10px;font-size:.8rem;color:#fbbf24;margin-bottom:6px;">⚠️ Tidak dijawab</div>`:''}
+      <div style="font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.6;padding:7px;background:rgba(255,255,255,.04);border-radius:8px;margin-top:4px;">${q.d}</div>
+    </div>`;
+  });
+  html+=`<button onclick="startExam()" class="exam-fin-btn" style="margin-top:10px;">🔄 Ujian Ulang</button><button onclick="showScreen('home')" style="width:100%;padding:13px;background:rgba(255,255,255,.1);color:#c4b5fd;border:1px solid rgba(167,139,250,.3);border-radius:50px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:9px;">🏠 Beranda</button>`;
+  document.getElementById('exam-content').innerHTML=html;
+  document.getElementById('exam-carea').scrollTop=0;
+}
+
+// ═══════════════════════════════════════
+// GAME MAP
+// ═══════════════════════════════════════
+function buildStars(){
+  const sb=document.getElementById('stars-bg');if(!sb)return;
+  sb.innerHTML='';
+  for(let i=0;i<60;i++){const s=document.createElement('div');s.className='star';const size=Math.random()*3+1;s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*3+2).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s;`;sb.appendChild(s);}
+}
+function renderGameMap(){
+  refreshXPBars();
+  const p=document.getElementById('gmap-path');if(!p)return;
+  let html='';
+  GNODES.forEach((node,i)=>{
+    const unlocked=ST.xp>=node.xpReq||i===0;
+    const done=!!ST.nodesDone[node.id];
+    const stars=done?ST.nodesDone[node.id]:0;
+    const cls=`gnode ${node.lv} ${done?'done':unlocked?'unlocked':'locked'}`;
+    const starsHtml=done?`<div class="gn-stars">${[1,2,3].map(s=>`<span>${s<=stars?'⭐':'☆'}</span>`).join('')}</div>`:'';
+    const lockHtml=!unlocked?`<div class="gn-lock">🔒</div>`:'';
+    html+=`<div class="gnode-row"><div class="${cls}" onclick="${unlocked?`openChallenge(${i})`:'showToast(\"🔒 Butuh '+node.xpReq+' XP untuk membuka!\")'}" style="opacity:${unlocked?1:.45}">
+      <div class="gn-icon">${node.icon}</div>
+      <div class="gn-label">${node.label}</div>
+      ${lockHtml}${starsHtml}
+    </div></div>`;
+    if(i<GNODES.length-1)html+=`<div class="gconnector"><div class="gpath-line" style="opacity:${ST.xp>=(GNODES[i+1].xpReq)?1:.3}"></div></div>`;
+  });
+  p.innerHTML=html;
+}
+function openChallenge(ni){
+  const node=GNODES[ni];
+  const done=!!ST.nodesDone[node.id];
+  const stars=done?ST.nodesDone[node.id]:0;
+  document.getElementById('chal-inner-content').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+      <div><div class="cm-title">${node.icon} ${node.label}</div><div class="cm-sub">${node.desc}</div></div>
+      <button onclick="closeChal()" style="background:rgba(255,255,255,.1);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex-shrink:0;">✕</button>
+    </div>
+    <div class="cm-rewards">
+      <div class="cm-reward"><div class="crv">${node.qCount}</div><div class="crl">Soal</div></div>
+      <div class="cm-reward"><div class="crv">+${node.xpReward}</div><div class="crl">XP Maks</div></div>
+      <div class="cm-reward"><div class="crv">${done?stars+'⭐':'—'}</div><div class="crl">${done?'Bintangmu':'Belum Dicoba'}</div></div>
+    </div>
+    ${done?`<div style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:10px;text-align:center;color:#34d399;font-weight:800;font-size:.85rem;margin-bottom:14px;">✅ Sudah selesai! Bisa dimainkan ulang.</div>`:''}
+    <button onclick="startNodeChallenge(${ni})" style="width:100%;padding:14px;background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;border:none;border-radius:50px;font-weight:900;font-size:.95rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-bottom:8px;">${done?'🔄 Mainkan Ulang':'▶ Mulai Tantangan'}</button>
+    <button onclick="closeChal()" style="width:100%;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15);border-radius:50px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:'Nunito',sans-serif;">Batal</button>
+  `;
+  document.getElementById('chal-modal').classList.add('show');
+}
+function closeChal(){document.getElementById('chal-modal').classList.remove('show');}
+function startNodeChallenge(ni){
+  closeChal();
+  const node=GNODES[ni];
+  // Start exam with node's question set
+  const nodeQs=node.qIds.map(i=>i); // use direct indices
+  examQs=nodeQs; examAns=new Array(nodeQs.length).fill(null);
+  examDone=false; examCurQ=0;
+  prevSc=curScreen; showScreen('exam-screen');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  examSec=node.qCount*90; // 90 seconds per question
+  if(examTimer)clearInterval(examTimer);
+  updateExamCountdown();
+  examTimer=setInterval(()=>{
+    examSec--;
+    if(examSec<=0){clearInterval(examTimer);finishNodeChallenge(ni,true);}
+    updateExamCountdown();
+    const el=document.getElementById('exam-countdown');
+    if(el){el.className='exam-countdown'+(examSec<=60?' warn':'');}
+  },1000);
+  // Override finish button to use node finish
+  renderNodeExamQ(ni,0);
+}
+function renderNodeExamQ(ni,qi){
+  examCurQ=qi;
+  const node=GNODES[ni];
+  const idx=examQs[qi]; const q=QS[idx];
+  const fp=document.getElementById('exam-prog-fill');if(fp)fp.style.width=((qi+1)/examQs.length*100)+'%';
+  const navHtml=examQs.map((_,i)=>`<button class="enav-dot ${examAns[i]!==null?'answered':''} ${i===qi?'current':''}" onclick="renderNodeExamQ(${ni},${i})">${i+1}</button>`).join('');
+  let html=`<div style="background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.3);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;"><div style="font-size:1.5rem;">${node.icon}</div><div><div style="color:#c4b5fd;font-size:.78rem;font-weight:800;text-transform:uppercase;">${node.label} — Tantangan</div><div style="color:rgba(255,255,255,.6);font-size:.72rem;">${node.qCount} soal · Hadiah maks +${node.xpReward} XP</div></div></div>`;
+  html+=`<div class="exam-qcard pop-in"><div class="exam-qnum">Soal ${qi+1} / ${examQs.length}</div><div class="exam-qtext">${q.q}</div>${q.o.map((o,oi)=>`<button class="exam-opt ${examAns[qi]===oi?'sel':''}" onclick="pickNodeOpt(${ni},${qi},${oi})"><span class="eol">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>`;
+  html+=`<div style="display:flex;gap:8px;margin:10px 0;">${qi>0?`<button onclick="renderNodeExamQ(${ni},${qi-1})" style="flex:1;padding:11px;background:rgba(255,255,255,.1);color:#c4b5fd;border:1px solid rgba(167,139,250,.3);border-radius:50px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">← Sebelumnya</button>`:'<div style="flex:1"></div>'}${qi<examQs.length-1?`<button onclick="renderNodeExamQ(${ni},${qi+1})" style="flex:1;padding:11px;background:rgba(167,139,250,.2);color:#c4b5fd;border:1px solid rgba(167,139,250,.4);border-radius:50px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">Berikutnya →</button>`:'<div style="flex:1"></div>'}</div>`;
+  html+=`<div style="margin:12px 0 8px;"><div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:6px;font-weight:700;">Navigasi:</div><div class="exam-nav">${navHtml}</div></div>`;
+  html+=`<button class="exam-fin-btn" onclick="finishNodeChallenge(${ni},false)">🏁 Kumpulkan Jawaban</button>`;
+  document.getElementById('exam-content').innerHTML=html;
+}
+function pickNodeOpt(ni,qi,oi){if(examDone)return;examAns[qi]=oi;renderNodeExamQ(ni,qi);}
+function finishNodeChallenge(ni,timeout){
+  if(examTimer)clearInterval(examTimer);
+  examDone=true;
+  const node=GNODES[ni];
+  let correct=0; examAns.forEach((a,i)=>{if(a===QS[examQs[i]].a)correct++;});
+  const pct=correct/examQs.length;
+  const stars=pct>=0.9?3:pct>=0.7?2:pct>=0.5?1:0;
+  const xpEarned=Math.round(node.xpReward*pct);
+  const prevStars=ST.nodesDone[node.id]||0;
+  if(!ST.nodesDone[node.id]||stars>prevStars){ST.nodesDone[node.id]=stars;}
+  addXP(xpEarned,'silent'); ST.quizDone++; save(); checkBadges();
+  const score=Math.round(pct*100);
+  document.getElementById('exam-prog-fill').style.width='100%';
+  let html=`${timeout?'<div style="background:#ef4444;color:#fff;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin-bottom:12px;">⏰ Waktu Habis!</div>':''}<div class="exam-result-card pop-in" style="text-align:center;">
+    <div style="font-size:2.5rem;margin-bottom:8px;">${node.icon}</div>
+    <div style="font-size:1.1rem;font-weight:800;color:#c4b5fd;margin-bottom:4px;">${node.label}</div>
+    <div style="font-size:2rem;margin:8px 0;">${[1,2,3].map(s=>`<span>${s<=stars?'⭐':'☆'}</span>`).join('')}</div>
+    <div class="exam-grade">${score}</div>
+    <div class="exam-grade-label">${correct} / ${examQs.length} benar</div>
+    <div class="exam-grade-msg">${stars>=3?'Sempurna! Kamu menguasai level ini!':stars>=2?'Bagus! Terus latihan!':stars>=1?'Lulus, tapi bisa lebih baik lagi':' Belum lulus. Jangan menyerah!'}</div>
+    <div class="exam-stats-grid" style="grid-template-columns:1fr 1fr 1fr;"><div class="exam-st"><div class="exam-sv" style="color:#34d399;">+${xpEarned}</div><div class="exam-sl">XP</div></div><div class="exam-st"><div class="exam-sv" style="color:#fbbf24;">${stars}⭐</div><div class="exam-sl">Bintang</div></div><div class="exam-st"><div class="exam-sv" style="color:#a78bfa;">${score}%</div><div class="exam-sl">Akurasi</div></div></div>
+  </div>`;
+  html+=`<div style="color:#c4b5fd;font-size:.85rem;font-weight:800;margin:14px 0 10px;">📋 Pembahasan</div>`;
+  examQs.forEach((idx,qi)=>{
+    const q=QS[idx],ua=examAns[qi],ok=ua===q.a;
+    html+=`<div style="background:rgba(255,255,255,.05);border-radius:14px;padding:12px;margin-bottom:8px;border:1px solid ${ok?'rgba(52,211,153,.3)':'rgba(248,113,113,.2)'};">
+      <div style="font-size:.8rem;font-weight:700;color:#fff;margin-bottom:6px;"><span style="color:${ok?'#34d399':'#f87171'};margin-right:5px;">${ok?'✅':'❌'}</span>Soal ${qi+1}: ${q.q}</div>
+      <div style="font-size:.76rem;color:#34d399;margin-bottom:4px;"><strong>Benar: ${['A','B','C','D'][q.a]}.</strong> ${q.o[q.a]}</div>
+      ${ua!==null&&!ok?`<div style="font-size:.76rem;color:#f87171;margin-bottom:4px;"><strong>Jawabanmu: ${['A','B','C','D'][ua]}.</strong> ${q.o[ua]}</div>`:''}
+      <div style="font-size:.74rem;color:rgba(255,255,255,.5);line-height:1.55;margin-top:5px;padding:6px;background:rgba(255,255,255,.04);border-radius:8px;">${q.d}</div>
+    </div>`;
+  });
+  html+=`<button onclick="openChallenge(${ni})" class="exam-fin-btn" style="margin-top:10px;">🔄 Main Ulang Level Ini</button><button onclick="showScreen('game-screen')" style="width:100%;padding:13px;background:rgba(255,255,255,.1);color:#c4b5fd;border:1px solid rgba(167,139,250,.3);border-radius:50px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:9px;">🗺️ Kembali ke Peta</button>`;
+  document.getElementById('exam-content').innerHTML=html;
+  document.getElementById('exam-carea').scrollTop=0;
+}
+
+// ═══════════════════════════════════════
+// PROGRESS SCREEN
+// ═══════════════════════════════════════
+function renderProgress(){
+  const lv=getLv();
+  document.getElementById('ph-emoji').textContent=lv.emoji;
+  document.getElementById('ph-lv').textContent='Level '+ST.level+' · '+lv.name;
+  document.getElementById('ph-xp').textContent=ST.xp+' / '+lv.max+' XP';
+  document.getElementById('p-streak').textContent=ST.streak;
+  document.getElementById('p-xp').textContent=ST.xp;
+  document.getElementById('p-quiz').textContent=ST.quizDone;
+  document.getElementById('p-mat-list').innerHTML=MATERI.map(m=>{const d=!!ST.matRead[m.id];return`<div class="pitem"><div class="pico">${m.emoji}</div><div class="pinfo"><div class="pname">${m.title}</div><div class="pbar-bg"><div class="pbar-fill" style="background:${m.fill};width:${d?100:0}%"></div></div><div class="ppct">${d?'✅ Selesai':'Belum dibaca'}</div></div></div>`;}).join('');
+  document.getElementById('p-badges').innerHTML=BADGES.map(b=>`<div class="bitem ${ST.badges[b.id]?'':'locked'}" style="min-width:unset;"><div class="bii">${b.icon}</div><div class="bin">${b.name}</div></div>`).join('');
+  const all=[...ST.scores,...ST.examScores];
+  document.getElementById('p-scores').innerHTML=all.length===0?'<div style="color:var(--muted);font-size:.85rem;padding:10px;">Belum ada riwayat nilai.</div>':all.slice(-10).reverse().map(s=>`<div style="background:var(--card);border-radius:var(--rs);padding:11px 14px;margin-bottom:8px;box-shadow:var(--sh);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.82rem;font-weight:700;">${s.type==='quiz'?'🧠 Quiz':'📝 Ujian'}</span><span style="font-weight:900;color:${s.score>=70?'#10b981':'#ef4444'}">${s.score}</span><span style="font-size:.72rem;color:var(--muted);">${s.date}</span></div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// BADGES
+// ═══════════════════════════════════════
+function checkBadges(){
+  const rc=Object.keys(ST.matRead).length;
+  if(rc>=1&&!ST.badges.first_read){ST.badges.first_read=true;showToast('🏅 Lencana: Pembaca Pertama!');}
+  if(rc>=2&&!ST.badges.half_mat){ST.badges.half_mat=true;showToast('🏅 Lencana: Setengah Jalan!');}
+  if(rc>=4&&!ST.badges.all_mat){ST.badges.all_mat=true;showToast('🏅 Lencana: Baca Semua!');}
+  if(ST.quizDone>=1&&!ST.badges.first_quiz){ST.badges.first_quiz=true;showToast('🏅 Lencana: Quiz Pertama!');}
+  const lsc=[...ST.scores,...ST.examScores].slice(-1)[0];
+  if(lsc&&lsc.score>=80&&!ST.badges.quiz_80){ST.badges.quiz_80=true;showToast('🏅 Lencana: Nilai 80+!');}
+  if(lsc&&lsc.score>=100&&!ST.badges.quiz_100){ST.badges.quiz_100=true;showToast('🏅 Lencana: Nilai Sempurna!');}
+  if(ST.streak>=3&&!ST.badges.streak3){ST.badges.streak3=true;showToast('🏅 Lencana: 3 Hari Beruntun!');}
+  if(ST.streak>=7&&!ST.badges.streak7){ST.badges.streak7=true;showToast('🏅 Lencana: 7 Hari Beruntun!');}
+  const es=ST.examScores.slice(-1)[0];
+  if(es&&es.score>=60&&!ST.badges.exam_pass){ST.badges.exam_pass=true;showToast('🏅 Lencana: Lulus Ujian!');}
+  if(es&&es.score>=80&&!ST.badges.exam_80){ST.badges.exam_80=true;showToast('🏅 Lencana: Ujian 80+!');}
+  if(ST.nodesDone['n7']&&!ST.badges.boss_cleared){ST.badges.boss_cleared=true;showToast('🌋 Lencana: Boss Dikalahkan!');}
+  const allNodes=GNODES.every(n=>ST.nodesDone[n.id]);
+  if(allNodes&&!ST.badges.all_nodes){ST.badges.all_nodes=true;showToast('🗺️ Lencana: Peta Lengkap!');}
+  save();
+}
+function resetProgress(){if(confirm('Yakin reset semua progress?')){localStorage.removeItem('ecolearn_v3');location.reload();}}
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// INIT
+document.getElementById('bnav').style.display='none';
+</script>
+</body>
+</html>
